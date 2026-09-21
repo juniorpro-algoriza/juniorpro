@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import {
   AlertCircle,
@@ -70,7 +71,12 @@ export const CodeEditor = ({
   const [cursor, setCursor] = useState<CursorPosition>({ line: 1, column: 1 });
   const [issues, setIssues] = useState<SyntaxIssue[]>([]);
   const [showIssuesDrawer, setShowIssuesDrawer] = useState<boolean>(false);
+  const [mounted, setMounted] = useState<boolean>(false);
   const editorId = useId();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleIssuesChange = useCallback(
     (next: SyntaxIssue[]) => {
@@ -475,16 +481,32 @@ export const CodeEditor = ({
       )}
 
       {/* Regular View */}
-      {editorContainer}
-
-      {/* Fullscreen Overlay */}
-      {isFullscreen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center animate-fadeIn">
-          <div className="w-full max-w-6xl h-full flex flex-col">
-            {editorContainer}
-          </div>
+      {isFullscreen ? (
+        <div
+          className={cx(
+            "rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 flex items-center justify-center text-xs text-gray-400 select-none transition-colors",
+            isDark ? "border-gray-800 bg-gray-900/30 text-gray-500" : ""
+          )}
+          style={{ minHeight }}
+          aria-hidden="true"
+        >
+          Editor expanded to fullscreen
         </div>
+      ) : (
+        editorContainer
       )}
+
+      {/* Fullscreen Overlay via Portal directly to document.body */}
+      {isFullscreen &&
+        mounted &&
+        createPortal(
+          <div className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center animate-fadeIn">
+            <div className="w-full max-w-6xl h-full flex flex-col">
+              {editorContainer}
+            </div>
+          </div>,
+          document.body
+        )}
 
       {error && <p className="text-xs text-red-600 font-medium">{error}</p>}
     </div>

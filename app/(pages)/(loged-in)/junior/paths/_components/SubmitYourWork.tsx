@@ -8,10 +8,11 @@ import {
   Textarea,
 } from "@components";
 import type { CodeLanguage, SyntaxIssue } from "@components";
+import { formatSubmissionNotes, parseSubmissionNotes } from "@lib";
 import { Tip } from "@components/client";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import LambImage from "@public/images/lamb.png";
-import { CheckCircle2, ExternalLink, Link2 } from "lucide-react";
+import { CheckCircle2, Code2, ExternalLink, FileText, Link2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import RocketImage from "@public/images/rocket-icon.png";
@@ -32,6 +33,7 @@ type SubmissionFormData = z.infer<typeof submissionSchema>;
 export const SubmitYourWork = ({
   referenceAnswer,
   submissionLink,
+  submissionNotes,
   missionId,
   points,
   xp,
@@ -39,6 +41,7 @@ export const SubmitYourWork = ({
 }: {
   referenceAnswer?: string | null;
   submissionLink?: string | null;
+  submissionNotes?: string | null;
   missionId?: number;
   points?: number;
   xp?: number;
@@ -49,13 +52,21 @@ export const SubmitYourWork = ({
   const submitMutation = useSubmitMission();
   const isSubmitting = submitMutation.isPending;
   const [showSolution, setShowSolution] = useState(true);
+
+  const parsedSubmission = useMemo(
+    () => parseSubmissionNotes(submissionNotes),
+    [submissionNotes]
+  );
+
   const [formData, setFormData] = useState<SubmissionFormData>({
     id: missionId || 0,
-    submissionLink: "",
-    submissionNotes: "",
-    solutionCode: "",
+    submissionLink: submissionLink || "",
+    submissionNotes: parsedSubmission.notes,
+    solutionCode: parsedSubmission.code,
   });
-  const [codeLanguage, setCodeLanguage] = useState<CodeLanguage>("javascript");
+  const [codeLanguage, setCodeLanguage] = useState<CodeLanguage>(
+    parsedSubmission.language || "javascript"
+  );
   const [syntaxIssues, setSyntaxIssues] = useState<SyntaxIssue[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -99,13 +110,11 @@ export const SubmitYourWork = ({
       return;
     }
 
-    const code = formData.solutionCode?.trim();
-    const notes = formData.submissionNotes?.trim() || "";
-    const combinedNotes = code
-      ? notes
-        ? `${notes}\n\n\`\`\`${codeLanguage}\n${code}\n\`\`\``
-        : `\`\`\`${codeLanguage}\n${code}\n\`\`\``
-      : notes || undefined;
+    const combinedNotes = formatSubmissionNotes(
+      formData.submissionNotes,
+      formData.solutionCode,
+      codeLanguage
+    );
 
     try {
       await submitMutation.mutateAsync({
@@ -234,19 +243,57 @@ export const SubmitYourWork = ({
             </p>
           </div>
         </div>
-        <MainCard classname=" space-y-2 ">
-          <p className="text-sm text-gray-600 font-bold">Your Submission</p>
-          <Link href={submissionLink || "#"}>
-            <MainCard classname=" flex  gap-3 md:flex-row flex-col md:items-center shadow-none">
-              <div className="p-3 rounded-2xl bg-dark-blue-main/10 text-dark-blue-main w-fit h-fit">
-                <ExternalLink className="size-5" />
+        <MainCard classname=" space-y-5 ">
+          {/* Your Submission Link */}
+          <div className="space-y-2">
+            <p className="text-sm text-gray-600 font-bold">Your Submission</p>
+            <Link
+              href={submissionLink || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MainCard classname=" flex gap-3 md:flex-row flex-col md:items-center shadow-none hover:border-blue-main/40 transition-colors">
+                <div className="p-3 rounded-2xl bg-dark-blue-main/10 text-dark-blue-main w-fit h-fit">
+                  <ExternalLink className="size-5" />
+                </div>
+                <div>
+                  <p className="font-medium break-all">{submissionLink || "#"}</p>
+                  <p className="text-13 text-gray-600">Click to view repository</p>
+                </div>
+              </MainCard>
+            </Link>
+          </div>
+
+          {/* Additional Notes */}
+          {parsedSubmission.notes && (
+            <div className="space-y-2">
+              <p className="text-sm text-gray-600 font-bold flex items-center gap-2">
+                <FileText className="size-4 text-blue-main" />
+                Additional Notes
+              </p>
+              <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">
+                {parsedSubmission.notes}
               </div>
-              <div>
-                <p className="font-medium break-all">{submissionLink || "#"}</p>
-                <p className="text-13 text-gray-600">Click to view</p>
-              </div>
-            </MainCard>
-          </Link>
+            </div>
+          )}
+
+          {/* Your Submitted Code */}
+          {parsedSubmission.code && (
+            <div className="space-y-2">
+              <p className="text-sm text-gray-600 font-bold flex items-center gap-2">
+                <Code2 className="size-4 text-blue-main" />
+                Your Submitted Code
+              </p>
+              <CodeEditor
+                value={parsedSubmission.code}
+                language={parsedSubmission.language}
+                readOnly
+                enableClear={false}
+                showLanguageSelect={false}
+                minHeight="180px"
+              />
+            </div>
+          )}
         </MainCard>
         <Button
           type="button"
@@ -267,7 +314,7 @@ export const SubmitYourWork = ({
             </div>
             <CodeEditor
               value={referenceAnswer || ""}
-              language={codeLanguage}
+              language={parsedSubmission.language || codeLanguage}
               readOnly
               enableClear={false}
               showStatusBar
