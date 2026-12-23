@@ -11,12 +11,18 @@ export const DatePicker = ({
   onChange,
   label,
   error,
+  startMonth,
+  endMonth,
 }: {
   placeholder?: string;
   value: Date | undefined;
   onChange: (date: Date | undefined) => void;
   label?: string;
   error?: string;
+  /** First month the calendar can show. Default: 100 years ago (birth dates). */
+  startMonth?: Date;
+  /** Last month the calendar can show. Default: this month (birth dates). */
+  endMonth?: Date;
 }) => {
   const triggerRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -71,6 +77,8 @@ export const DatePicker = ({
           mode="single"
           selected={value}
           captionLayout="dropdown"
+          startMonth={startMonth}
+          endMonth={endMonth}
           onSelect={(date) => {
             onChange(date);
             setOpenCalender(false);
