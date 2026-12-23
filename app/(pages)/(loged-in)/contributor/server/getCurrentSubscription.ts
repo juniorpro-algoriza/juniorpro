@@ -7,6 +7,7 @@ export async function getCurrentSubscription() {
     "/api/Enabler-package/current-subscription",
     {
       method: "get",
+      graceful404: true,
     }
   );
   return subscription;

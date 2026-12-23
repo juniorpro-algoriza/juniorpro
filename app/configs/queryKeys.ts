@@ -15,6 +15,32 @@ export const QUERY_KEYS = {
   },
   admin: {
     features: ["admin", "features"] as const,
+    enablers: {
+      list: ["admin", "enablers"] as const,
+      all: (params: object) => ["admin", "enablers", "list", params] as const,
+      overview: (id: number) => ["admin", "enablers", "overview", id] as const,
+      lookups: ["admin", "enablers", "lookups"] as const,
+    },
+    subscriptions: {
+      list: ["admin", "subscriptions"] as const,
+      all: (params: object) =>
+        ["admin", "subscriptions", "list", params] as const,
+      detail: (id: number) => ["admin", "subscriptions", "detail", id] as const,
+      packageOptions: ["admin", "subscriptions", "package-options"] as const,
+    },
+    seats: {
+      list: ["admin", "seats"] as const,
+      all: (params: object) => ["admin", "seats", "list", params] as const,
+      capacity: (subscriptionId: number) =>
+        ["admin", "seats", "capacity", subscriptionId] as const,
+      eligible: (subscriptionId: number) =>
+        ["admin", "seats", "eligible", subscriptionId] as const,
+    },
+    payments: {
+      list: ["admin", "payments"] as const,
+      all: (params: object) => ["admin", "payments", "list", params] as const,
+      detail: (id: number) => ["admin", "payments", "detail", id] as const,
+    },
     collaborations: {
       all: (params: SearchParams) =>
         ["admin", "collaborations", params] as const,

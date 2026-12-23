@@ -10,6 +10,10 @@ import {
 } from "@server/types";
 import { ApiError } from "./errors";
 
+// Language sent to the API on every request. The app is English-only today;
+// switch to "ar" (e.g. from a locale cookie) when Arabic UI ships.
+const API_LANGUAGE = "en-US";
+
 // Server-side fetch wrapper
 export const createServerFetch = async (isFormData?: boolean) => {
   const cookieStore = await cookies();
@@ -21,6 +25,7 @@ export const createServerFetch = async (isFormData?: boolean) => {
       requestHeaders.set("Content-Type", "application/json");
     }
     requestHeaders.set("Accept", "application/json");
+    requestHeaders.set("Accept-Language", API_LANGUAGE);
 
     if (token) {
       requestHeaders.set("Authorization", `Bearer ${token}`);
@@ -42,6 +47,7 @@ export const createClientFetch = async (isFormData?: boolean) => {
       requestHeaders.set("Content-Type", "application/json");
     }
     requestHeaders.set("Accept", "application/json");
+    requestHeaders.set("Accept-Language", API_LANGUAGE);
 
     // Get token from client-side cookie (more robust parsing)
     const token = getCookie("auth_token");
@@ -160,8 +166,16 @@ export const customFetch = async <P extends Path, M extends HttpMethod>(
         // ignore if no valid JSON
       }
 
+      // Some older routes answer 400 INVALID_EMAIL_OR_PASSWORD instead of 403,
+      // both for deactivated accounts and for plain role-authorization
+      // failures. Treat it as a 403 and do not sign the user out.
+      const status =
+        response.status === 400 && errJson?.code === "INVALID_EMAIL_OR_PASSWORD"
+          ? 403
+          : response.status;
+
       const apiError = new ApiError(
-        response.status,
+        status,
         response.statusText,
         (errJson?.errorMessage ||
           errJson?.message ||

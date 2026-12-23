@@ -147,8 +147,8 @@ const Collaborations = () => {
       {/* Breadcrumb */}
       <Breadcrumb
         breadcrumbs={[
-          { title: "Home", href: "/" },
-          { title: "Collaborations", href: "/admin/collaborations" },
+          { title: "Home", href: "/project-manager/paths" },
+          { title: "Collaborations", href: "/project-manager/collaborations" },
         ]}
       />
 

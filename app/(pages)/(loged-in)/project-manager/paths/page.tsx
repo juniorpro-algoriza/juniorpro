@@ -1,9 +1,7 @@
 import React, { Suspense } from "react";
 import { Header } from "@components/client";
-import { Breadcrumb, Button } from "@components";
-import { Plus } from "lucide-react";
+import { Breadcrumb } from "@components";
 import { PathsFilters, PathsList } from "../../admin/paths/_components";
-import Link from "next/link";
 const PathsPage = async ({
   searchParams,
 }: {
@@ -18,25 +16,17 @@ const PathsPage = async ({
         breadcrumbs={[
           {
             title: "Home",
-            href: "/admin/dashboard",
+            href: "/project-manager/paths",
           },
           {
             title: "Learning Paths",
-            href: "/admin/paths",
+            href: "/project-manager/paths",
           },
         ]}
       />
       <Header
         title="Path Management"
-        description="Create, organize, and track structured learning journeys for your juniors."
-        end={
-          <Link href="/admin/paths/new-path">
-            <Button intent="main2" size="mainDefault">
-              <Plus className="size-4" />
-              New Path
-            </Button>
-          </Link>
-        }
+        description="View and track structured learning journeys for your juniors."
       />
       <div className="xl:max-w-4/5 space-y-5 md:mt-10">
         <Suspense

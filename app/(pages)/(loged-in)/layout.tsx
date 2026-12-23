@@ -6,6 +6,7 @@ import { getUserProfile } from "@server";
 import { useAtom } from "jotai";
 import { Suspense, useEffect, type ReactNode } from "react";
 import { User } from "../../atoms/user";
+import { PaymentResultHost } from "../../components/modals/PaymentModal/PaymentResultHost";
 
 interface LoggedInLayoutProps {
   children: ReactNode;
@@ -29,6 +30,8 @@ const LoggedInLayout = ({ children }: Readonly<LoggedInLayoutProps>) => {
       <Suspense fallback={null}>
         <ModalRenderer />
       </Suspense>
+      {/* Result of a return from Stripe (captured by the PaymentModal URL modal). */}
+      <PaymentResultHost />
     </SidebarLayout>
   );
 };

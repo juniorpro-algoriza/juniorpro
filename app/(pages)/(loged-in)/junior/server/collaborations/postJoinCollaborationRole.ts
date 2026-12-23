@@ -21,9 +21,14 @@ export async function postJoinCollaborationRole(
 
     return { success: true, data: response };
   } catch (error) {
+    const err = error as { errorMessage?: string; message?: string } | Error;
+    const errorMessage =
+      (err as { errorMessage?: string })?.errorMessage ||
+      (err instanceof Error ? err.message : String(error));
+
     return {
       success: false,
-      error: error instanceof Error ? error.message : String(error),
+      error: errorMessage,
     };
   }
 }

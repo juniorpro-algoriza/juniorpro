@@ -31,8 +31,16 @@ import { JUNIOR_STATUS } from "../../../configs/constants";
 const getReadableCollaborationError = (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error);
 
-  return message.includes("JuniorHasNoPackage")
-    ? "You are not assigned to a package."
+  if (
+    message.includes("JuniorHasNoPackage") ||
+    message.includes("NoPackage") ||
+    message.includes("not assigned to a package")
+  ) {
+    return "You are not assigned to a package. Please contact your contributor or enabler to sponsor your account.";
+  }
+
+  return message && !message.includes("[object")
+    ? message
     : "Failed to join collaboration";
 };
 

@@ -24,6 +24,10 @@ export async function middleware(req: NextRequest) {
       // Determine if user is authorized for the redirect destination
       const rolePermissions: Record<string, number[]> = {
         "/admin": [1, 4],
+        // Billing admin routes call /api/admin/* which need SuperAdmin.
+        "/admin/enablers": [1],
+        "/admin/subscriptions": [1],
+        "/admin/payments": [1],
         "/junior": [2],
         "/contributor": [3],
         "/project-manager/paths": [4],
@@ -107,9 +111,19 @@ export async function middleware(req: NextRequest) {
       path.startsWith("/project-manager/challenges") ||
       path.startsWith("/project-manager/collaborations");
 
+    // Dashboard map for contextual role redirection
+    const dashboardMap: Record<number, string> = {
+      1: "/admin/paths",
+      2: "/junior/dashboard",
+      3: "/contributor/dashboard",
+      4: "/project-manager/paths",
+    };
+
     if (isPMRoute) {
       if (userType !== 4 && userType !== 1) {
-        return NextResponse.redirect(new URL("/", req.url));
+        return NextResponse.redirect(
+          new URL(dashboardMap[userType] || "/", req.url)
+        );
       }
       // No rewrite needed now that folder structure matches URL
     }
@@ -117,6 +131,10 @@ export async function middleware(req: NextRequest) {
     // Role authorization check
     const rolePermissions: Record<string, number[]> = {
       "/admin": [1, 4],
+      // Billing admin routes call /api/admin/* which need SuperAdmin.
+      "/admin/enablers": [1],
+      "/admin/subscriptions": [1],
+      "/admin/payments": [1],
       "/junior": [2],
       "/contributor": [3],
       "/project-manager/paths": [4],
@@ -127,7 +145,9 @@ export async function middleware(req: NextRequest) {
 
     for (const [prefix, allowedTypes] of Object.entries(rolePermissions)) {
       if (path.startsWith(prefix) && !allowedTypes.includes(userType)) {
-        return NextResponse.redirect(new URL("/", req.url)); // Redirect to home if unauthorized
+        return NextResponse.redirect(
+          new URL(dashboardMap[userType] || "/", req.url)
+        );
       }
     }
   }

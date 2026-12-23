@@ -3,6 +3,7 @@ export { getPackages } from "./getPackagesData";
 export { postAddJuniorToContributer } from "./postAddJuniorToContributer";
 export { postInviteJunior } from "./postInviteJunior";
 export { getCurrentSubscription } from "./getCurrentSubscription";
+export { getCurrentSubscriptionResult } from "./getCurrentSubscriptionResult";
 export { postSubscribe } from "./postSubscribe";
 export { postUpgradePlan } from "./postUpgradePlan";
 export { postAssignJuniorToPackage } from "./postAssignJuniorToPackage";
