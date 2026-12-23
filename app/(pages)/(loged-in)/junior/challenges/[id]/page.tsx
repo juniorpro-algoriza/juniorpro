@@ -245,7 +245,7 @@ export default function JuniorChallengeDetailsPage({
               >
                 <span>{PRIZE_LABELS[index]}</span>{" "}
                 <span className="font-bold text-gray-900">
-                  {prize.points || 0} SAR
+                  {prize.points || 0} Points
                 </span>
               </DetailCard.FooterItem>
             ))

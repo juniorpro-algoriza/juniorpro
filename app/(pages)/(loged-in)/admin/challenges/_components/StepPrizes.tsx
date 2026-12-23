@@ -138,12 +138,14 @@ export const StepPrizes = ({
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* The API stores a prize as points + XP; there is no cash
+                      field for challenges. */}
                   <Input
                     label={
-                      <span className={prizeInputLabelClasses}>Cash Prize</span>
+                      <span className={prizeInputLabelClasses}>Points</span>
                     }
-                    placeholder="$ 1000"
+                    placeholder="500"
                     type="number"
                     value={prize.points || ""}
                     className={prizeInputClasses}
@@ -156,18 +158,6 @@ export const StepPrizes = ({
                       )
                     }
                     error={fieldErrors[`prizes.${index}.points`]}
-                  />
-                  <Input
-                    label={<span className={prizeInputLabelClasses}>Gems</span>}
-                    placeholder="500"
-                    type="number"
-                    value={prize.xp || ""}
-                    className={prizeInputClasses}
-                    containerClassName={prizeInputContainerClasses}
-                    onChange={(e) =>
-                      handlePrizeChange(prize.id, "xp", Number(e.target.value))
-                    }
-                    error={fieldErrors[`prizes.${index}.xp`]}
                   />
                   <Input
                     label={
