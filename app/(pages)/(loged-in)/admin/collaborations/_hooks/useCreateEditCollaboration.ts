@@ -4,6 +4,7 @@ import { useState, useCallback, FormEvent, useEffect } from "react";
 import { toast } from "sonner";
 import { toApiDateTime } from "@lib";
 import {
+  checkCollaborationDates,
   collaborationFormSchema,
   step1Schema,
   step2Schema,
@@ -123,6 +124,7 @@ export const useCreateEditCollaboration = (
 
       const result = collaborationFormSchema
         .omit({ roles: true })
+        .superRefine(checkCollaborationDates)
         .safeParse(dataToValidate);
 
       console.log("=== SUBMITTING FIRST FORM (Steps 1-3) ===");
@@ -454,6 +456,7 @@ export const useCreateEditCollaboration = (
 
       const result = collaborationFormSchema
         .omit({ roles: true })
+        .superRefine(checkCollaborationDates)
         .safeParse(dataToValidate);
 
       console.log("=== SUBMITTING UPDATE AND NEXT ===");
