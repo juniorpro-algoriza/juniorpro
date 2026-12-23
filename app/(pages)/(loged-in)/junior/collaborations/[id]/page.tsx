@@ -9,6 +9,7 @@ import {
   ModalLink,
   Button,
 } from "@components";
+import { NotFoundState } from "../../_components/NotFoundState";
 import {
   Calendar,
   Users2,
@@ -54,7 +55,15 @@ export default function JuniorCollaborationDetailsPage({
   }
 
   const collab = collabData?.collaborationDetails;
-  if (!collab) return null;
+  if (!collab) {
+    return (
+      <NotFoundState
+        title="Collaboration not found"
+        backHref="/junior/collaborations"
+        backLabel="Browse collaborations"
+      />
+    );
+  }
 
   const requirements = collabData?.requirements || [];
   const goals = collabData?.goals || [];

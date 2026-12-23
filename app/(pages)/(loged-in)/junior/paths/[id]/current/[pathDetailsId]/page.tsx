@@ -11,6 +11,7 @@ import {
   useJuniorsLearningPathCurrentMissionById,
 } from "../../../../tanstack/paths/useJuniorsPaths";
 import { OnboardingTourTrigger } from "../../../../dashboard/_components";
+import { NotFoundState } from "../../../../_components/NotFoundState";
 
 export default function PathDetailPage({
   params,
@@ -32,6 +33,18 @@ export default function PathDetailPage({
       </div>
     );
   }
+
+  if (!currentPath || !currentMission) {
+    return (
+      <NotFoundState
+        title="Mission not found"
+        description="This mission isn't part of one of your paths, or it is no longer available."
+        backHref={currentPath ? `/junior/paths/${id}/current` : "/junior/paths"}
+        backLabel={currentPath ? "Back to the path" : "Browse learning paths"}
+      />
+    );
+  }
+
   return (
     <>
       <OnboardingTourTrigger />
