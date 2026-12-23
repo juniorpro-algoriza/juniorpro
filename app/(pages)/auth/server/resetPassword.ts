@@ -1,6 +1,7 @@
 "use server";
 
 import { customFetch } from "@server/lib";
+import { parseApiError } from "@lib";
 
 type ForgetPasswordResponse = { success: true } | { error: string };
 
@@ -21,10 +22,16 @@ export async function resetPassword(
 
     return { success: true };
   } catch (err: unknown) {
-    const message =
-      err instanceof Error
-        ? err.message
-        : "Error sending reset email. Please try again.";
-    return { error: message };
+    // err.message is customFetch's serialised error (JSON); show its text.
+    const info = parseApiError(err);
+    if (info.status === 404) {
+      return { error: "We couldn't find an account with this email." };
+    }
+    return {
+      error:
+        info.status >= 500
+          ? "Error sending reset email. Please try again."
+          : info.errorMessage,
+    };
   }
 }
