@@ -101,7 +101,7 @@ export const NextUnlocks = () => {
             <Sparkles className="size-7 text-[#4F46E5]" />
           </div>
           <p className="text-xl font-extrabold text-[#1E293B] sm:text-lg">
-            Comming soon
+            Coming soon
           </p>
         </div>
       )}

@@ -19,6 +19,8 @@ export interface PlanFormData {
   // monthlyPrice: number;
   // yearlyPrice: number;
   price: number;
+  /** How many durationType units one purchase lasts (1 = one month / year). */
+  duration: number;
   durationType: number;
 
   // Step 3: Features

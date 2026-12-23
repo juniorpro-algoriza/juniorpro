@@ -133,6 +133,8 @@ export const CreateTask = (props: CreateTaskProps) => {
 
           <DatePicker
             label="DUE DATE *"
+            startMonth={new Date()}
+            endMonth={new Date(new Date().getFullYear() + 2, 11)}
             value={formData.dueDate || undefined}
             onChange={(date) =>
               setFormData({ ...formData, dueDate: date || null })

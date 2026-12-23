@@ -84,7 +84,7 @@ const Challenges = () => {
       iconSrc: PATH_ICON[iconKey as keyof typeof PATH_ICON] || PATH_ICON["1"],
       prizes: prizeDistributions.slice(0, 3).map((p, i) => ({
         place: (p.titleEn as string) || ORDINALS[i] || `${i + 1}th Place`,
-        amount: `${(p.points as number) || 0} SAR`,
+        amount: `${(p.points as number) || 0} Points`,
       })),
     };
   };

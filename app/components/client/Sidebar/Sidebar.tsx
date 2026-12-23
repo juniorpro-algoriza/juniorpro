@@ -13,7 +13,8 @@ interface SidebarProps {
 }
 
 export const Sidebar = ({ className }: SidebarProps) => {
-  const { isOpen, isMobile, toggleSidebar, setIsMobile } = useSidebar();
+  const { isOpen, isMobile, toggleSidebar, setIsMobile, setIsOpen } =
+    useSidebar();
 
   useEffect(() => {
     const handleResize = () => {
@@ -21,9 +22,12 @@ export const Sidebar = ({ className }: SidebarProps) => {
     };
 
     handleResize();
+    // On phones and tablets the sidebar is an overlay: start closed so it
+    // doesn't cover the page on every load.
+    if (window.innerWidth < 1024) setIsOpen(false);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [setIsMobile]);
+  }, [setIsMobile, setIsOpen]);
 
   const closeSidebar = () => {
     if (isMobile) toggleSidebar();

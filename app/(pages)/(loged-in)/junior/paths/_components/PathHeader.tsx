@@ -50,10 +50,15 @@ export const PathHeader = ({
     if (!pathId) return;
 
     try {
-      const res = await joinMutation.mutateAsync({ id: pathId });
-      console.log("res", res);
+      // The join API returns the junior's enrolment id, and the current-path
+      // pages are keyed by that id, not by the learning path id.
+      const enrolmentId = await joinMutation.mutateAsync({ id: pathId });
       toast.success("Successfully joined learning path!");
-      router.push(`/junior/paths/${pathId}/current/`);
+      router.push(
+        typeof enrolmentId === "number"
+          ? `/junior/paths/${enrolmentId}/current`
+          : "/junior/paths"
+      );
     } catch (error) {
       console.error("Failed to join path:", error);
       toast.error("Failed to join learning path");

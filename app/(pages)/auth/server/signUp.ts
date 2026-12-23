@@ -26,7 +26,7 @@ type payloadType = {
   password: string;
   confirmPassword: string;
   invitationId?: string | null;
-  contributorEmail?: string;
+  enablerEmail?: string;
 };
 
 export const signUp = async (
@@ -66,7 +66,9 @@ export const signUp = async (
       invitationId: signInAs === "junior" && invitationId ? invitationId : null,
     };
 
-    if (contributorEmail) payload.contributorEmail = contributorEmail;
+    // The API field is enablerEmail (JuniorSignUpRequest); contributorEmail
+    // was ignored, so juniors were never linked to their enabler.
+    if (contributorEmail) payload.enablerEmail = contributorEmail;
 
     const baseUrl = process.env.API_ROOT_URL || "https://dev-api.sawiha.com";
     const res = await fetch(`${baseUrl}/api/${url}`, {

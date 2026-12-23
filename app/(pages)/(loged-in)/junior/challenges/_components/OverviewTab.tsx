@@ -106,7 +106,7 @@ export function OverviewTab({ goals, guideSteps, prizes }: OverviewTabProps) {
                 <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                   <span className="inline-flex h-9 items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 text-sm font-bold text-emerald-700">
                     <CircleDollarSign className="size-4" />
-                    {prize.points || 0} SAR
+                    {prize.points || 0} Points
                   </span>
                   <span className="inline-flex h-9 items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-4 text-sm font-bold text-cyan-700">
                     <Trophy className="size-4" />

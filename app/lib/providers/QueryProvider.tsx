@@ -15,6 +15,9 @@ function makeQueryClient() {
         // With SSR, we usually want to set some default staleTime
         // above 0 to avoid refetching immediately on the client
         staleTime: 5 * 60 * 1000,
+        // Retry once only: server-action errors reach the client without their
+        // status, so a 404 would otherwise keep pages on skeletons for ~7 s.
+        retry: 1,
       },
     },
   });

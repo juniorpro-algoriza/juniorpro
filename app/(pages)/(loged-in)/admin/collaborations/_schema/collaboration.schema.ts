@@ -120,18 +120,42 @@ export const collaborationFormSchema = collaborationSchemaObject;
 
 export type CollaborationFormValues = z.infer<typeof collaborationFormSchema>;
 
+/** Registration must close before the start, and the start must be before the end. */
+export const checkCollaborationDates = (
+  data: { registrationDeadline?: Date; startDate?: Date; endDate?: Date },
+  ctx: z.RefinementCtx
+) => {
+  const { registrationDeadline, startDate, endDate } = data;
+  if (startDate && endDate && endDate <= startDate) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["endDate"],
+      message: "End date must be after the start date",
+    });
+  }
+  if (registrationDeadline && startDate && registrationDeadline > startDate) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["registrationDeadline"],
+      message: "Registration must close on or before the start date",
+    });
+  }
+};
+
 // Step 1: Overview
-export const step1Schema = collaborationSchemaObject.pick({
-  projectTitle: true,
-  description: true,
-  projectIcon: true,
-  registrationDeadline: true,
-  startDate: true,
-  endDate: true,
-  xpReward: true,
-  gemsPoints: true,
-  money: true,
-});
+export const step1Schema = collaborationSchemaObject
+  .pick({
+    projectTitle: true,
+    description: true,
+    projectIcon: true,
+    registrationDeadline: true,
+    startDate: true,
+    endDate: true,
+    xpReward: true,
+    gemsPoints: true,
+    money: true,
+  })
+  .superRefine(checkCollaborationDates);
 
 // Step 2: Project Details
 export const step2Schema = collaborationSchemaObject.pick({

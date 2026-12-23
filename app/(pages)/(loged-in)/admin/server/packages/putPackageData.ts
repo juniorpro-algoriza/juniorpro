@@ -11,6 +11,7 @@ export async function putPackages({ data }: { data: PlanFormValues }) {
       nameEn: data.planName,
       description: data.description,
       isActivated: data.isActive,
+      duration: data.duration,
       durationType: data.durationType as 1 | 2 | 3 | 4,
       price: data.price,
       juniorCapacity: data.juniorCapacity,

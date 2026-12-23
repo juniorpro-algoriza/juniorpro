@@ -1,6 +1,6 @@
 "use server";
 import { cookies, headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import {
   AvailableMethods,
   FetchOptions,
@@ -203,6 +203,10 @@ export const customFetch = async <P extends Path, M extends HttpMethod>(
     const data = await response.json();
     return data;
   } catch (err) {
+    // Let Next.js control-flow errors through: the 401 redirect() above is
+    // thrown inside this try and must not be wrapped as a normal error.
+    unstable_rethrow(err);
+
     // If it's already an ApiError, serialize it as a plain Error with JSON message
     if (err instanceof ApiError) {
       // Serialize the error so it can cross server/client boundary

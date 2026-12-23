@@ -8,9 +8,11 @@ import {
 } from "../../../_components";
 import {
   useJuniorsLearningPathCurrentById,
+  useJuniorsLearningPathCurrentMission,
   useJuniorsLearningPathCurrentMissionById,
 } from "../../../../tanstack/paths/useJuniorsPaths";
 import { OnboardingTourTrigger } from "../../../../dashboard/_components";
+import { NotFoundState } from "../../../../_components/NotFoundState";
 
 export default function PathDetailPage({
   params,
@@ -23,8 +25,15 @@ export default function PathDetailPage({
     useJuniorsLearningPathCurrentById(parseInt(id));
   const { data: currentMission, isLoading: isLoadingMission } =
     useJuniorsLearningPathCurrentMissionById(parseInt(pathDetailsId));
+  // The details endpoint has no status and answers for any mission id, so
+  // read this mission's status from the junior's own mission list.
+  const { data: pathMissions, isLoading: isLoadingList } =
+    useJuniorsLearningPathCurrentMission({ Id: parseInt(id) });
+  const missionInPath = pathMissions?.data?.find(
+    (m) => m.id === parseInt(pathDetailsId)
+  );
 
-  if (isLoadingPath || isLoadingMission) {
+  if (isLoadingPath || isLoadingMission || isLoadingList) {
     return (
       <div className="space-y-10">
         <Skeleton className="h-48 w-full rounded-2xl" />
@@ -32,6 +41,30 @@ export default function PathDetailPage({
       </div>
     );
   }
+
+  if (!currentPath || !currentMission || !missionInPath) {
+    return (
+      <NotFoundState
+        title="Mission not found"
+        description="This mission isn't part of one of your paths, or it is no longer available."
+        backHref={currentPath ? `/junior/paths/${id}/current` : "/junior/paths"}
+        backLabel={currentPath ? "Back to the path" : "Browse learning paths"}
+      />
+    );
+  }
+
+  // status 1 = locked until the previous mission is done
+  if (missionInPath.status === 1) {
+    return (
+      <NotFoundState
+        title="This mission is locked"
+        description="Finish the previous mission in this path to unlock it."
+        backHref={`/junior/paths/${id}/current`}
+        backLabel="Back to the path"
+      />
+    );
+  }
+
   return (
     <>
       <OnboardingTourTrigger />

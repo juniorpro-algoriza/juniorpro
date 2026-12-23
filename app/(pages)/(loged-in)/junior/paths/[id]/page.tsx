@@ -8,6 +8,7 @@ import {
   useJuniorsLearningPathMission,
 } from "../../tanstack/paths/useJuniorsPaths";
 import { PATH_ICON } from "../../../../../configs";
+import { NotFoundState } from "../../_components/NotFoundState";
 
 export default function PathPage({
   params,
@@ -30,6 +31,16 @@ export default function PathPage({
       </div>
     );
   }
+  if (!Path) {
+    return (
+      <NotFoundState
+        title="Path not found"
+        backHref="/junior/paths"
+        backLabel="Browse learning paths"
+      />
+    );
+  }
+
   // Map API response to PathTimeline format
   const missions =
     Mission?.data?.map((mission, index) => {
@@ -68,11 +79,8 @@ export default function PathPage({
       <div className="space-y-7 xl:max-w-4/5 mt-5">
         <PathHeader
           image={PATH_ICON[String(Path?.icon) as keyof typeof PATH_ICON]}
-          title={Path?.nameEn || Path?.nameAr || "Web Development Basics"}
-          description={
-            Path?.description ||
-            "Learn HTML, CSS, and build your first websites"
-          }
+          title={Path.nameEn || Path.nameAr || "Path"}
+          description={Path.description || ""}
           pathId={pathId}
           xp={Path?.totalXP || 0}
           points={Path?.totalPoints || 0}

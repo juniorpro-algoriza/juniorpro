@@ -112,6 +112,19 @@ export const StepPricing = ({
         </div>
 
         <Input
+          label="Duration *"
+          placeholder="1"
+          type="number"
+          min={1}
+          step={1}
+          value={formData.duration ?? ""}
+          onChange={(e) => handleChange("duration", Number(e.target.value))}
+          helperText={`How long one purchase lasts, in ${formData.durationType === 4 ? "years" : "months"}.`}
+          containerClassName="max-w-md"
+          error={fieldErrors.duration}
+        />
+
+        <Input
           label="Price *"
           placeholder="0"
           type="number"
