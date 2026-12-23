@@ -125,6 +125,14 @@ export const toApiDate = (d: Date): string =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 /**
+ * Date + time for the API as the wall-clock time the user picked:
+ * "2026-12-24T10:00:00", no time zone. Reading it back with `new Date(s)`
+ * gives the same local time, so saving a form again doesn't move the date.
+ */
+export const toApiDateTime = (d: Date): string =>
+  `${toApiDate(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+/**
  * "2026-12-31" -> "2026-12-31T23:59:59" so the chosen day is included.
  * Never use Date.toISOString(): the trailing Z makes the server shift the time.
  */

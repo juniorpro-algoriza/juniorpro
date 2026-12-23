@@ -2,6 +2,7 @@
 
 import { useState, useCallback, FormEvent, useEffect } from "react";
 import { toast } from "sonner";
+import { toApiDateTime } from "@lib";
 import {
   collaborationFormSchema,
   step1Schema,
@@ -170,10 +171,9 @@ export const useCreateEditCollaboration = (
               | 10
               | 11
               | 12,
-            startDate:
-              payload.startDate?.toISOString() || new Date().toISOString(),
-            endDate: payload.endDate?.toISOString() || new Date().toISOString(),
-            registerationDeadline: payload.registrationDeadline?.toISOString(),
+            startDate: toApiDateTime(payload.startDate ?? new Date()),
+            endDate: toApiDateTime(payload.endDate ?? new Date()),
+            registerationDeadline: toApiDateTime(payload.registrationDeadline),
             requiredMissions: payload.requiredMissions,
             xpReward: payload.xpReward,
             points: payload.gemsPoints,
@@ -501,10 +501,9 @@ export const useCreateEditCollaboration = (
               | 10
               | 11
               | 12,
-            startDate:
-              payload.startDate?.toISOString() || new Date().toISOString(),
-            endDate: payload.endDate?.toISOString() || new Date().toISOString(),
-            registerationDeadline: payload.registrationDeadline?.toISOString(),
+            startDate: toApiDateTime(payload.startDate ?? new Date()),
+            endDate: toApiDateTime(payload.endDate ?? new Date()),
+            registerationDeadline: toApiDateTime(payload.registrationDeadline),
             requiredMissions: payload.requiredMissions,
             xpReward: payload.xpReward,
             points: payload.gemsPoints,

@@ -3,6 +3,7 @@
 import { useState, useCallback, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { toApiDateTime } from "@lib";
 import {
   challengeFormSchema,
   step1Schema,
@@ -97,10 +98,13 @@ function mapFormToApiPayload(
       levelId: formData.levelId || undefined,
       categoryId: formData.categoryId || undefined,
       juniorsCapacity: formData.juniorsCapacity,
-      startDate: formData.startDate?.toISOString(),
-      endDate: formData.endDate?.toISOString(),
-      registerationDeadline:
-        formData.registerationDeadline?.toISOString() || undefined,
+      startDate: formData.startDate
+        ? toApiDateTime(formData.startDate)
+        : undefined,
+      endDate: formData.endDate ? toApiDateTime(formData.endDate) : undefined,
+      registerationDeadline: formData.registerationDeadline
+        ? toApiDateTime(formData.registerationDeadline)
+        : undefined,
       icon: (formData.icon || 1) as
         | 1
         | 2
