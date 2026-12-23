@@ -26,20 +26,25 @@ import {
   useJoinCollaborationRole,
 } from "../../../(pages)/(loged-in)/junior/tanstack/collaborations";
 import { toast } from "sonner";
+import { parseApiError } from "@lib";
 import { JUNIOR_STATUS } from "../../../configs/constants";
 
 const getReadableCollaborationError = (error: unknown) => {
-  const message = error instanceof Error ? error.message : String(error);
+  // The join action returns customFetch's serialised error (JSON) as the
+  // message; read the API's errorMessage from it instead of showing raw JSON.
+  const info = parseApiError(error);
+  const raw = error instanceof Error ? error.message : String(error);
+  const message = info.status !== 500 ? info.errorMessage : raw;
 
   if (
-    message.includes("JuniorHasNoPackage") ||
-    message.includes("NoPackage") ||
-    message.includes("not assigned to a package")
+    /JuniorHasNoPackage|NoPackage|not assigned to (an active |a )?package/i.test(
+      raw
+    )
   ) {
     return "You are not assigned to a package. Please contact your contributor or enabler to sponsor your account.";
   }
 
-  return message && !message.includes("[object")
+  return message && !message.includes("[object") && !message.startsWith("{")
     ? message
     : "Failed to join collaboration";
 };
