@@ -23,6 +23,7 @@ const getInitialFormData = (): PlanFormData => ({
   description: "",
   isActive: true,
   price: 0,
+  duration: 1,
   durationType: 3,
   juniorCapacity: 0,
   features: [],
@@ -58,6 +59,8 @@ export const useCreateEditPlan = () => {
         description: planData.packageData?.description ?? "",
         isActive: planData.packageData?.isActivated ?? true,
         price: planData.packageData?.price ?? 0,
+        // Older plans were saved with duration 0 (the form had no field).
+        duration: planData.packageData?.duration || 1,
         durationType: planData.packageData?.durationType ?? 1,
         juniorCapacity: planData.packageData?.juniorCapacity ?? 0,
         features:

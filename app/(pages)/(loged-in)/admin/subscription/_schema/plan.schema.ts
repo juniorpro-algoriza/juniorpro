@@ -12,6 +12,10 @@ export const planFormSchema = z.object({
   juniorCapacity: z.number().int().nonnegative(),
   isActive: z.boolean(),
   price: z.number().min(0, "Price must be greater than or equal to 0"),
+  duration: z
+    .number({ error: "Duration is required" })
+    .int("Duration must be a whole number")
+    .min(1, "Duration must be at least 1"),
   durationType: z
     .number()
     .int()
@@ -31,6 +35,7 @@ export const step1Schema = planFormSchema.pick({
 
 export const step2Schema = planFormSchema.pick({
   price: true,
+  duration: true,
   durationType: true,
 });
 
