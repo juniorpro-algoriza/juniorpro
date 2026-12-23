@@ -1,6 +1,7 @@
 "use client";
 import React, { use } from "react";
 import { Breadcrumb, Skeleton } from "@components";
+import { NotFoundState } from "../../../_components/NotFoundState";
 import { PathHeader } from "../../_components";
 import { PathTimeline } from "@components/client";
 import { OnboardingTourTrigger } from "../../../dashboard/_components";
@@ -31,6 +32,17 @@ export default function PathPage({
       </div>
     );
   }
+  if (!currentPath) {
+    return (
+      <NotFoundState
+        title="Path not found"
+        description="You haven't joined this path, or it is no longer available."
+        backHref="/junior/paths"
+        backLabel="Browse learning paths"
+      />
+    );
+  }
+
   // Map API response to PathTimeline format
   const missions =
     currentMission?.data?.map((mission, index) => {
@@ -71,15 +83,8 @@ export default function PathPage({
       <div className="space-y-7 xl:max-w-4/5 mt-5">
         <PathHeader
           image={PATH_ICON[String(currentPath?.icon) as keyof typeof PATH_ICON]}
-          title={
-            currentPath?.nameEn ||
-            currentPath?.nameAr ||
-            "Web Development Basics"
-          }
-          description={
-            currentPath?.description ||
-            "Learn HTML, CSS, and build your first websites"
-          }
+          title={currentPath.nameEn || currentPath.nameAr || "Path"}
+          description={currentPath.description || ""}
           progress={currentPath?.progressPercentage || 0}
           xp={currentPath?.totalXP || 0}
           points={currentPath?.totalPoints || 0}
