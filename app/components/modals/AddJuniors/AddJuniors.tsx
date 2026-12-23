@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button, DatePicker, Input, Modal, Select } from "@components";
 import { Tabs, Tip } from "@components/client";
 import { toast } from "sonner";
+import { parseApiError } from "@lib";
 import { useAddJunior } from "../../../(pages)/(loged-in)/contributor/tanstack/useAddJunior";
 import { useInviteJunior } from "../../../(pages)/(loged-in)/contributor/tanstack/useInviteJunior";
 import { z } from "zod";
@@ -116,11 +117,13 @@ export const AddJuniors = () => {
         });
         setErrors(fieldErrors);
       } else {
+        // parseApiError never throws (production builds don't keep the
+        // serialised error, so JSON.parse on the message used to crash here).
+        const info = parseApiError(err);
         const message =
-          err instanceof Error
-            ? JSON.parse(err.message).errorMessage === "EmailAlreadyExist"
-              ? "Email already exists"
-              : "Failed to add junior"
+          info.errorMessage === "EmailAlreadyExist" ||
+          info.code === "EMAIL_ALREADY_EXIST"
+            ? "Email already exists"
             : "Failed to add junior";
         toast.error(message);
       }
@@ -153,11 +156,11 @@ export const AddJuniors = () => {
         });
         setInviteErrors(fieldErrors);
       } else {
+        const info = parseApiError(err);
         const message =
-          err instanceof Error
-            ? JSON.parse(err.message).code === "EMAIL_ALREADY_EXIST"
-              ? "Email already exists"
-              : "Failed to send invitation"
+          info.code === "EMAIL_ALREADY_EXIST" ||
+          info.errorMessage === "EmailAlreadyExist"
+            ? "Email already exists"
             : "Failed to send invitation";
         toast.error(message);
       }
