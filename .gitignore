@@ -49,3 +49,8 @@ next-env.d.ts
 .squad/.last-copy-prompt.md
 .squad/runs/
 # End squad-kit block
+
+# Playwright E2E output
+/e2e/.output/
+/test-results/
+/playwright-report/
