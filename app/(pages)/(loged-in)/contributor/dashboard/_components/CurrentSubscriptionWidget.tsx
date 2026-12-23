@@ -99,7 +99,7 @@ export const CurrentSubscriptionWidget = () => {
       </div>
 
       <div className="mt-6 relative z-10">
-        <Link href="/contributor/packages" className="block w-full">
+        <Link href="/contributor/subscription" className="block w-full">
           <Button intent="main2" size="mainDefault" className="w-full ">
             {subscription ? "Upgrade Plan" : "View Packages"}
             <ArrowRight className="size-4 ml-2 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />

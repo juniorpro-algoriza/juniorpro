@@ -1,5 +1,5 @@
 import { CircleCheck, EllipsisVertical, Infinity, Users } from "lucide-react";
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { Button } from "../Button";
 import { components } from "../../../api-schema";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
@@ -10,6 +10,8 @@ import {
 } from "../../(pages)/(loged-in)/contributor/tanstack";
 import { toast } from "sonner";
 import { ModalLink } from "@components";
+import { getErrorMessage, parseApiError } from "@lib";
+import { CHECKOUT_STORAGE } from "../modals/PaymentModal/checkoutStorage";
 
 type Package =
   | components["schemas"]["Sawiha.Services.DTO.PackageModels.GetPackageListModel"]
@@ -64,37 +66,66 @@ export const PlanCard = ({
     }
   }, [packageData.id, deleteMutation]);
 
-  const handleSubscribe = useCallback(async () => {
-    if (!packageData.id) return;
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
-    try {
-      const response = await subscribeMutation.mutateAsync(packageData.id);
-      if (typeof response === "string" && response.startsWith("http")) {
-        window.location.href = response;
-      } else {
-        toast.success("Subscribed successfully!");
+  /**
+   * Buy or upgrade, then send the browser to Stripe.
+   * Each call creates a new pending subscription, so the button stays
+   * disabled from the first click until the page leaves.
+   */
+  const startCheckout = useCallback(
+    async (kind: "subscribe" | "upgrade") => {
+      if (!packageData.id || isRedirecting) return;
+      setIsRedirecting(true);
+
+      // Remember the plan from before, to tell after Stripe if it changed.
+      try {
+        sessionStorage.setItem(
+          CHECKOUT_STORAGE.previousSubscriptionId,
+          String(currentSubscription?.id ?? "")
+        );
+        sessionStorage.setItem(CHECKOUT_STORAGE.kind, kind);
+      } catch {
+        // storage unavailable: the result page falls back to the API state
       }
-    } catch (error) {
-      console.error("Failed to subscribe:", error);
-      toast.error("Failed to subscribe");
-    }
-  }, [packageData.id, subscribeMutation]);
 
-  const handleUpgrade = useCallback(async () => {
-    if (!packageData.id) return;
-
-    try {
-      const response = await upgradeMutation.mutateAsync(packageData.id);
-      if (typeof response === "string" && response.startsWith("http")) {
-        window.location.href = response;
-      } else {
-        toast.success("Plan upgraded successfully!");
+      try {
+        const mutation =
+          kind === "subscribe" ? subscribeMutation : upgradeMutation;
+        const url = await mutation.mutateAsync(packageData.id);
+        if (typeof url === "string" && url.startsWith("http")) {
+          window.location.assign(url);
+          return;
+        }
+        setIsRedirecting(false);
+        toast.error("We couldn't open the payment page. Please try again.");
+      } catch (error) {
+        setIsRedirecting(false);
+        const { status } = parseApiError(error);
+        if (kind === "subscribe" && status === 409) {
+          toast.error("You already have an active plan. Use Upgrade instead.");
+        } else if (kind === "upgrade" && status === 400) {
+          toast.error("This is already your current plan.");
+        } else if (kind === "upgrade" && status === 404) {
+          toast.error("You don't have an active plan. Subscribe instead.");
+        } else {
+          toast.error(getErrorMessage(error), {
+            action: { label: "Try again", onClick: () => startCheckout(kind) },
+          });
+        }
       }
-    } catch (error) {
-      console.error("Failed to upgrade:", error);
-      toast.error("Failed to upgrade plan");
-    }
-  }, [packageData.id, upgradeMutation]);
+    },
+    [
+      packageData.id,
+      isRedirecting,
+      currentSubscription?.id,
+      subscribeMutation,
+      upgradeMutation,
+    ]
+  );
+
+  const handleSubscribe = () => startCheckout("subscribe");
+  const handleUpgrade = () => startCheckout("upgrade");
 
   return (
     <div className="border-2 border-dotted border-gray-200 p-5 rounded-2xl space-y-3">
@@ -191,7 +222,7 @@ export const PlanCard = ({
               disabled
               className="w-full"
             >
-              Current Plan
+              Current plan
             </Button>
           ) : currentSubscription ? (
             <Button
@@ -199,9 +230,11 @@ export const PlanCard = ({
               size="mainDefault"
               className="w-full"
               onClick={handleUpgrade}
-              disabled={isUpgrading}
+              disabled={isUpgrading || isRedirecting}
             >
-              {isUpgrading ? "Upgrading..." : "Upgrade Plan"}
+              {isUpgrading || isRedirecting
+                ? "Redirecting to payment..."
+                : "Upgrade"}
             </Button>
           ) : (
             <Button
@@ -209,9 +242,11 @@ export const PlanCard = ({
               size="mainDefault"
               className="w-full"
               onClick={handleSubscribe}
-              disabled={isSubscribing}
+              disabled={isSubscribing || isRedirecting}
             >
-              {isSubscribing ? "Subscribing..." : "Subscribe"}
+              {isSubscribing || isRedirecting
+                ? "Redirecting to payment..."
+                : "Subscribe"}
             </Button>
           )}
         </>

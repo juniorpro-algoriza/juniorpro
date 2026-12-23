@@ -1,25 +1,22 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { unwrap } from "@lib";
 import { postSubscribe } from "../server";
 import { QUERY_KEYS } from "../../../../configs/queryKeys";
 
+/** Each call creates a new pending subscription + Stripe page: never retry. */
 export const useSubscribe = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: postSubscribe,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.contributor.packages({
-          SearchText: "",
-          DurationType: "month",
-        }),
+    mutationFn: (packageId: number) => postSubscribe(packageId).then(unwrap),
+    retry: 0,
+    onError: () => {
+      void queryClient.invalidateQueries({
+        queryKey: ["contributor", "packages"],
       });
-      queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.contributor.packages({
-          SearchText: "",
-          DurationType: "year",
-        }),
+      void queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.contributor.subscription,
       });
     },
   });

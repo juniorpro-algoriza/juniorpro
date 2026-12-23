@@ -136,8 +136,8 @@ const Challenges = () => {
     <>
       <Breadcrumb
         breadcrumbs={[
-          { title: "Home", href: "/admin/dashboard" },
-          { title: "Challenges", href: "/admin/challenges" },
+          { title: "Home", href: "/project-manager/paths" },
+          { title: "Challenges", href: "/project-manager/challenges" },
         ]}
       />
 

@@ -1909,6 +1909,279 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/enabler/{id}/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.AdminEnablerModels.AdminEnablerOverviewModel"];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.AdminEnablerModels.AdminEnablerOverviewModel"];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.AdminEnablerModels.AdminEnablerOverviewModel"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/enabler/toggle-activation/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["Sawiha.Services.DTO.AdminEnablerModels.ToggleEnablerActivationRequest"];
+                    "text/json": components["schemas"]["Sawiha.Services.DTO.AdminEnablerModels.ToggleEnablerActivationRequest"];
+                    "application/*+json": components["schemas"]["Sawiha.Services.DTO.AdminEnablerModels.ToggleEnablerActivationRequest"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": boolean;
+                        "application/json": boolean;
+                        "text/json": boolean;
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/junior-subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    SubscriptionId?: number;
+                    EnablerId?: number;
+                    JuniorId?: number;
+                    IncludeRemoved?: boolean;
+                    PageNumber?: number;
+                    PageSize?: number;
+                    SearchText?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminJuniorAssignmentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                        "application/json": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminJuniorAssignmentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                        "text/json": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminJuniorAssignmentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AssignJuniorSeatRequest"];
+                    "text/json": components["schemas"]["Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AssignJuniorSeatRequest"];
+                    "application/*+json": components["schemas"]["Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AssignJuniorSeatRequest"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": boolean;
+                        "application/json": boolean;
+                        "text/json": boolean;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/junior-subscription/capacity/{subscriptionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subscriptionId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminSeatCapacityModel"];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminSeatCapacityModel"];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminSeatCapacityModel"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/junior-subscription/eligible-juniors/{subscriptionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subscriptionId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.Enablers.EnablerLookupModel"][];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.Enablers.EnablerLookupModel"][];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.Enablers.EnablerLookupModel"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/junior-subscription/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": boolean;
+                        "application/json": boolean;
+                        "text/json": boolean;
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin-level": {
         parameters: {
             query?: never;
@@ -2085,6 +2358,393 @@ export interface paths {
             };
         };
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    ProviderPaymentId?: string;
+                    Provider?: string;
+                    Status?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.PaymentStatus"];
+                    EnablerId?: number;
+                    DateFrom?: string;
+                    DateTo?: string;
+                    PageNumber?: number;
+                    PageSize?: number;
+                    SearchText?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                        "application/json": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                        "text/json": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payment/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel"];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel"];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payment/verify/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentVerificationModel"];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentVerificationModel"];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentVerificationModel"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/package-subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    EnablerId?: number;
+                    PackageId?: number;
+                    Status?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus"];
+                    PaymentStatus?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.PaymentStatus"];
+                    StartFrom?: string;
+                    StartTo?: string;
+                    EndFrom?: string;
+                    EndTo?: string;
+                    PageNumber?: number;
+                    PageSize?: number;
+                    SearchText?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionListModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                        "application/json": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionListModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                        "text/json": components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionListModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/package-subscription/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionDetailsModel"];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionDetailsModel"];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionDetailsModel"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/package-subscription/extend/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.ExtendSubscriptionRequest"];
+                    "text/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.ExtendSubscriptionRequest"];
+                    "application/*+json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.ExtendSubscriptionRequest"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": boolean;
+                        "application/json": boolean;
+                        "text/json": boolean;
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/package-subscription/expire/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionActionRequest"];
+                    "text/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionActionRequest"];
+                    "application/*+json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionActionRequest"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": boolean;
+                        "application/json": boolean;
+                        "text/json": boolean;
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/package-subscription/cancel/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionActionRequest"];
+                    "text/json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionActionRequest"];
+                    "application/*+json": components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionActionRequest"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": boolean;
+                        "application/json": boolean;
+                        "text/json": boolean;
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/package-subscription/verify-activation/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentVerificationModel"];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentVerificationModel"];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentVerificationModel"];
+                    };
+                };
+            };
+        };
         post?: never;
         delete?: never;
         options?: never;
@@ -2846,6 +3506,9 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
+                    IsVerified?: boolean;
+                    IsActive?: boolean;
+                    SubscriptionStatus?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus"];
                     ProjectManagerId?: number;
                     PageNumber?: number;
                     PageSize?: number;
@@ -5583,6 +6246,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/learning-path-management/seed-defaults": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    complete?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Sawiha.Services.DTO.PathModels.SeedLearningPathsResponse"];
+                        "application/json": components["schemas"]["Sawiha.Services.DTO.PathModels.SeedLearningPathsResponse"];
+                        "text/json": components["schemas"]["Sawiha.Services.DTO.PathModels.SeedLearningPathsResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/learning-path-management": {
         parameters: {
             query?: never;
@@ -6336,6 +7038,43 @@ export interface paths {
                     "application/*+json": components["schemas"]["Sawiha.Services.DTO.Payment.ConfirmPaymentRequest"];
                 };
             };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": boolean;
+                        "application/json": boolean;
+                        "text/json": boolean;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/webhook/stripe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
             responses: {
                 /** @description Success */
                 200: {
@@ -7511,6 +8250,51 @@ export interface components {
             /** Format: int64 */
             pg_total?: number;
         };
+        "Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminJuniorAssignmentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]": {
+            status?: components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.OperationOutputStatus"];
+            data?: components["schemas"]["Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminJuniorAssignmentModel"][] | null;
+            code?: components["schemas"]["Sawiha.CrossCutting.Common.IErrorCodes"];
+            httpErrorCode?: components["schemas"]["Sawiha.CrossCutting.Common.API.HttpErrorCode"];
+            errorMessage?: string | null;
+            referenceCode?: string | null;
+            readonly isSucceeded?: boolean;
+            /** Format: int32 */
+            pageNumber?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int64 */
+            pg_total?: number;
+        };
+        "Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]": {
+            status?: components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.OperationOutputStatus"];
+            data?: components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel"][] | null;
+            code?: components["schemas"]["Sawiha.CrossCutting.Common.IErrorCodes"];
+            httpErrorCode?: components["schemas"]["Sawiha.CrossCutting.Common.API.HttpErrorCode"];
+            errorMessage?: string | null;
+            referenceCode?: string | null;
+            readonly isSucceeded?: boolean;
+            /** Format: int32 */
+            pageNumber?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int64 */
+            pg_total?: number;
+        };
+        "Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionListModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]": {
+            status?: components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.OperationOutputStatus"];
+            data?: components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionListModel"][] | null;
+            code?: components["schemas"]["Sawiha.CrossCutting.Common.IErrorCodes"];
+            httpErrorCode?: components["schemas"]["Sawiha.CrossCutting.Common.API.HttpErrorCode"];
+            errorMessage?: string | null;
+            referenceCode?: string | null;
+            readonly isSucceeded?: boolean;
+            /** Format: int32 */
+            pageNumber?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int64 */
+            pg_total?: number;
+        };
         "Sawiha.CrossCutting.Common.OperationResponse.PagedResponse`1[[System.Collections.Generic.List`1[[Sawiha.Services.DTO.CollaborationRoleModels.GetAll.GetAllCollaborationRoleModel, Sawiha.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]": {
             status?: components["schemas"]["Sawiha.CrossCutting.Common.OperationResponse.OperationOutputStatus"];
             data?: components["schemas"]["Sawiha.Services.DTO.CollaborationRoleModels.GetAll.GetAllCollaborationRoleModel"][] | null;
@@ -7866,7 +8650,17 @@ export interface components {
          * Format: int32
          * @enum {integer}
          */
-        "Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus": 1 | 2 | 3 | 4;
+        "Sawiha.CrossCutting.Model.Entities.PaymentStatus": 1 | 2 | 3;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        "Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus": 1 | 2 | 3 | 4 | 5;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        "Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.SubscriptionAuditAction": 1 | 2 | 3 | 4 | 5 | 6;
         /**
          * Format: int32
          * @enum {integer}
@@ -7935,6 +8729,11 @@ export interface components {
             isDeleted?: boolean;
             isVisible?: boolean;
         };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        "Sawiha.Services.Contracts.PaymentVerificationState": 1 | 2 | 3;
         "Sawiha.Services.DTO.Account.ResetPassword.ChangePasswordRequest": {
             /** Format: email */
             email: string;
@@ -8291,6 +9090,221 @@ export interface components {
             /** Format: double */
             wallet?: number;
         };
+        "Sawiha.Services.DTO.AdminEnablerModels.AdminEnablerOverviewModel": {
+            /** Format: int64 */
+            id?: number;
+            name?: string | null;
+            email?: string | null;
+            image?: string | null;
+            isVerified?: boolean;
+            isActive?: boolean;
+            /** Format: date-time */
+            joiningDate?: string;
+            /** Format: int32 */
+            points?: number;
+            /** Format: int32 */
+            usedPoints?: number;
+            /** Format: int64 */
+            projectManagerId?: number | null;
+            projectManagerNameEn?: string | null;
+            projectManagerNameAr?: string | null;
+            /** Format: int32 */
+            juniorsCount?: number;
+            /** Format: int32 */
+            subscriptionsCount?: number;
+            currentSubscription?: components["schemas"]["Sawiha.Services.DTO.AdminEnablerModels.CurrentSubscriptionModel"];
+        };
+        "Sawiha.Services.DTO.AdminEnablerModels.CurrentSubscriptionModel": {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            packageId?: number;
+            packageNameEn?: string | null;
+            packageNameAr?: string | null;
+            /** Format: date-time */
+            startDate?: string;
+            /** Format: date-time */
+            endDate?: string;
+            /** Format: int32 */
+            juniorCapacity?: number;
+            /** Format: int32 */
+            seatsUsed?: number;
+        };
+        "Sawiha.Services.DTO.AdminEnablerModels.ToggleEnablerActivationRequest": {
+            reason: string;
+        };
+        "Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminJuniorAssignmentModel": {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            subscriptionId?: number;
+            subscriptionStatus?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus"];
+            packageNameEn?: string | null;
+            packageNameAr?: string | null;
+            /** Format: int64 */
+            enablerId?: number;
+            enablerName?: string | null;
+            /** Format: int64 */
+            juniorId?: number;
+            juniorName?: string | null;
+            juniorEmail?: string | null;
+            /** Format: date-time */
+            assignedDate?: string;
+            assignedById?: string | null;
+            assignedByName?: string | null;
+            assignReason?: string | null;
+            isRemoved?: boolean;
+            /** Format: date-time */
+            removedDate?: string | null;
+            removedById?: string | null;
+            removedByName?: string | null;
+        };
+        "Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AdminSeatCapacityModel": {
+            /** Format: int32 */
+            capacity?: number;
+            /** Format: int32 */
+            used?: number;
+            /** Format: int32 */
+            remaining?: number;
+        };
+        "Sawiha.Services.DTO.AdminJuniorSubscriptionModels.AssignJuniorSeatRequest": {
+            /** Format: int64 */
+            subscriptionId: number;
+            /** Format: int64 */
+            juniorId: number;
+            reason: string;
+        };
+        "Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel": {
+            /** Format: int64 */
+            id?: number;
+            provider?: string | null;
+            providerPaymentId?: string | null;
+            /** Format: double */
+            amount?: number;
+            currency?: string | null;
+            status?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.PaymentStatus"];
+            /** Format: date-time */
+            creationDate?: string;
+            /** Format: date-time */
+            modificationDate?: string | null;
+            subscription?: components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentSubscriptionModel"];
+        };
+        "Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentSubscriptionModel": {
+            /** Format: int64 */
+            id?: number;
+            status?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus"];
+            /** Format: date-time */
+            startDate?: string;
+            /** Format: date-time */
+            endDate?: string;
+            /** Format: int32 */
+            packageId?: number;
+            packageNameEn?: string | null;
+            packageNameAr?: string | null;
+            /** Format: int64 */
+            enablerId?: number;
+            enablerName?: string | null;
+            enablerEmail?: string | null;
+        };
+        "Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentVerificationModel": {
+            providerState?: components["schemas"]["Sawiha.Services.Contracts.PaymentVerificationState"];
+            payment?: components["schemas"]["Sawiha.Services.DTO.AdminPaymentModels.AdminPaymentModel"];
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionActionRequest": {
+            reason: string;
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionAuditModel": {
+            /** Format: int64 */
+            id?: number;
+            action?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.SubscriptionAuditAction"];
+            oldStatus?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus"];
+            newStatus?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus"];
+            /** Format: date-time */
+            oldEndDate?: string;
+            /** Format: date-time */
+            newEndDate?: string;
+            reason?: string | null;
+            actorId?: string | null;
+            actorName?: string | null;
+            /** Format: date-time */
+            creationDate?: string;
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionDetailsModel": {
+            subscriptionData?: components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionListModel"];
+            payment?: components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionPaymentModel"];
+            features?: components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionFeatureModel"][] | null;
+            juniors?: components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionJuniorModel"][] | null;
+            auditLog?: components["schemas"]["Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionAuditModel"][] | null;
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionFeatureModel": {
+            /** Format: int32 */
+            featureId?: number;
+            nameEn?: string | null;
+            nameAr?: string | null;
+            type?: components["schemas"]["Sawiha.CrossCutting.Model.Enums.FeatureType"];
+            key?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.FeatureKey"];
+            /** Format: int32 */
+            limitCount?: number | null;
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionJuniorModel": {
+            /** Format: int64 */
+            assignmentId?: number;
+            /** Format: int64 */
+            juniorId?: number;
+            name?: string | null;
+            email?: string | null;
+            /** Format: date-time */
+            assignedDate?: string;
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionListModel": {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            enablerId?: number;
+            enablerName?: string | null;
+            enablerEmail?: string | null;
+            /** Format: int32 */
+            packageId?: number;
+            packageNameEn?: string | null;
+            packageNameAr?: string | null;
+            /** Format: double */
+            price?: number;
+            /** Format: int32 */
+            duration?: number;
+            durationType?: components["schemas"]["Sawiha.CrossCutting.Model.Enums.PlanDurationType"];
+            status?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.SubscriptionFeature.PackageSubscriptionStatus"];
+            isPaymentConfirmed?: boolean;
+            /** Format: int64 */
+            paymentId?: number | null;
+            paymentStatus?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.PaymentStatus"];
+            /** Format: date-time */
+            startDate?: string;
+            /** Format: date-time */
+            endDate?: string;
+            /** Format: date-time */
+            creationDate?: string;
+            /** Format: int32 */
+            juniorCapacity?: number;
+            /** Format: int32 */
+            seatsUsed?: number;
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.AdminSubscriptionPaymentModel": {
+            /** Format: int64 */
+            id?: number;
+            provider?: string | null;
+            providerPaymentId?: string | null;
+            /** Format: double */
+            amount?: number;
+            currency?: string | null;
+            status?: components["schemas"]["Sawiha.CrossCutting.Model.Entities.PaymentStatus"];
+            /** Format: date-time */
+            creationDate?: string;
+        };
+        "Sawiha.Services.DTO.AdminSubscriptionModels.ExtendSubscriptionRequest": {
+            reason: string;
+            /** Format: date-time */
+            newEndDate: string;
+        };
         "Sawiha.Services.DTO.CollaborationRoleModels.Add.AddCollaborationRoleModel": {
             /** Format: int64 */
             id?: number;
@@ -8456,6 +9470,7 @@ export interface components {
             name?: string | null;
             email?: string | null;
             isVerified?: boolean;
+            isActive?: boolean;
             /** Format: int32 */
             juniorsCount?: number;
             /** Format: double */
@@ -8464,6 +9479,16 @@ export interface components {
             points?: number;
             /** Format: date-time */
             joiningDate?: string;
+            /** Format: int64 */
+            currentSubscriptionId?: number | null;
+            currentPackageNameEn?: string | null;
+            currentPackageNameAr?: string | null;
+            /** Format: date-time */
+            currentSubscriptionEndDate?: string | null;
+            /** Format: int32 */
+            juniorCapacity?: number | null;
+            /** Format: int32 */
+            seatsUsed?: number | null;
         };
         "Sawiha.Services.DTO.Enablers.EnablerLookupModel": {
             /** Format: int64 */
@@ -9260,6 +10285,33 @@ export interface components {
             totalPoints?: number;
             /** Format: double */
             progressPercentage?: number;
+        };
+        "Sawiha.Services.DTO.PathModels.SeedLearningPathResult": {
+            /** Format: int64 */
+            pathId?: number;
+            nameEn?: string | null;
+            pathCreated?: boolean;
+            /** Format: int32 */
+            missionsCreated?: number;
+            /** Format: int32 */
+            missionsSkipped?: number;
+            status?: string | null;
+            warnings?: string[] | null;
+        };
+        "Sawiha.Services.DTO.PathModels.SeedLearningPathsResponse": {
+            paths?: components["schemas"]["Sawiha.Services.DTO.PathModels.SeedLearningPathResult"][] | null;
+            /** Format: int32 */
+            pathsCreated?: number;
+            /** Format: int32 */
+            missionsCreated?: number;
+            /** Format: int32 */
+            missionsSkipped?: number;
+            /** Format: int32 */
+            guideStepsCreated?: number;
+            /** Format: int32 */
+            successCriteriaCreated?: number;
+            /** Format: int32 */
+            learningResourcesCreated?: number;
         };
         "Sawiha.Services.DTO.Payment.ConfirmPaymentRequest": {
             sessionId?: string | null;

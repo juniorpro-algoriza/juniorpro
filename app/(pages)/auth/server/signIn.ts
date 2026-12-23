@@ -32,11 +32,24 @@ export const signIn = async (
     headers: {
       "Content-Type": "application/json",
       accept: "*/*",
+      "Accept-Language": "en-US",
     },
     body: JSON.stringify({ email, password }),
   });
 
-  if (!res.ok) return { success: false, error: "Invalid credentials" };
+  if (!res.ok) {
+    // 403 = account deactivated: show the server's message.
+    if (res.status === 403) {
+      const body = await res.json().catch(() => null);
+      return {
+        success: false,
+        error:
+          (body?.errorMessage as string | undefined) ||
+          "This account has been deactivated",
+      };
+    }
+    return { success: false, error: "Invalid credentials" };
+  }
 
   const result = await res.json();
   const token = result?.accessToken;

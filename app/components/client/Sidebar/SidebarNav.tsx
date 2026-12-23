@@ -67,9 +67,24 @@ const adminMenuItems: MenuItem[] = [
     label: "Project Managers",
   },
   {
+    href: "/admin/enablers",
+    image: JuniorsImage.src,
+    label: "Enablers",
+  },
+  {
+    href: "/admin/subscriptions",
+    image: SubscriptionImage.src,
+    label: "Subscriptions",
+  },
+  {
+    href: "/admin/payments",
+    image: SubscriptionImage.src,
+    label: "Payments",
+  },
+  {
     href: "/admin/subscription",
     image: SubscriptionImage.src,
-    label: "Subscription",
+    label: "Plans",
   },
   {
     href: "/admin/levels",
@@ -245,7 +260,8 @@ export const SidebarNav = () => {
             ? projectManagerMenuItems
             : [];
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   const closeSidebar = () => {
     if (isMobile) toggleSidebar();

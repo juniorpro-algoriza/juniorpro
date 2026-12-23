@@ -1,16 +1,13 @@
 "use server";
 
-import { customFetch } from "@server/lib";
+import { customFetch, toActionResult } from "@server/lib";
 
+/** Returns the Stripe checkout URL. `id` is the package id. */
 export async function postSubscribe(id: number) {
-  const subscription = await customFetch(
-    "/api/Enabler-package/subscripe/{id}",
-    {
+  return toActionResult(() =>
+    customFetch("/api/Enabler-package/subscripe/{id}", {
       method: "post",
-      path: {
-        id,
-      },
-    }
+      path: { id },
+    })
   );
-  return subscription;
 }
