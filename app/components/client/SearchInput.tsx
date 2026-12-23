@@ -19,9 +19,17 @@ export const SearchInput = ({
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
-  const [debouncedQuery, setDebouncedQuery] = useDebounceValue("", 500);
+  const initialQuery = searchParams.get("query") ?? "";
+  const [debouncedQuery, setDebouncedQuery] = useDebounceValue(
+    initialQuery,
+    500
+  );
 
   const handleSearch = (term: string) => {
+    // Skip when nothing changed (e.g. on mount): a navigation started while the
+    // page's first server actions are in flight leaves those queries pending
+    // forever, so lists never load on a hard refresh.
+    if (term === (searchParams.get("query") ?? "")) return;
     const params = new URLSearchParams(searchParams.toString());
     if (term) {
       params.set("query", term);
@@ -41,6 +49,7 @@ export const SearchInput = ({
       <Input
         type="text"
         placeholder={placeholder}
+        defaultValue={initialQuery}
         onChange={(e) => setDebouncedQuery(e.target.value)}
         className={className}
         leftIcon={<SearchIcon />}
