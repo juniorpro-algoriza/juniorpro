@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button, DatePicker, Input, Modal, Select } from "@components";
 import { Tabs, Tip } from "@components/client";
 import { toast } from "sonner";
-import { parseApiError } from "@lib";
+import { parseApiError, toApiDate } from "@lib";
 import { useAddJunior } from "../../../(pages)/(loged-in)/contributor/tanstack/useAddJunior";
 import { useInviteJunior } from "../../../(pages)/(loged-in)/contributor/tanstack/useInviteJunior";
 import { z } from "zod";
@@ -85,9 +85,9 @@ export const AddJuniors = () => {
         lastName: lastName,
         email: validatedData.email,
         password: validatedData.password,
-        birthDate: validatedData.birthDate
-          ? new Date(validatedData.birthDate).toISOString()
-          : new Date().toISOString(),
+        // Calendar day only: toISOString() turned local midnight into the
+        // previous day in UTC for anyone east of Greenwich.
+        birthDate: `${validatedData.birthDate}T00:00:00`,
         gender: parseInt(validatedData.gender) as 1 | 2,
       };
 
@@ -258,11 +258,11 @@ export const AddJuniors = () => {
                   label="Birth Date"
                   value={
                     formData.birthDate
-                      ? new Date(formData.birthDate)
+                      ? new Date(`${formData.birthDate}T00:00:00`)
                       : undefined
                   }
                   onChange={(date) =>
-                    handleChange("birthDate", date ? date.toISOString() : "")
+                    handleChange("birthDate", date ? toApiDate(date) : "")
                   }
                   error={errors.birthDate}
                 />
