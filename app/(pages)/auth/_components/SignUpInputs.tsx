@@ -13,6 +13,7 @@ import {
 import { useState } from "react";
 import type { FC, ComponentType } from "react";
 import { LucideProps } from "lucide-react";
+import { PASSWORD_HINT } from "../_lib/signUpRules";
 
 export const inputNames = {
   firstName: "firstName",
@@ -98,14 +99,19 @@ export const SignUpInputs: FC<SignUpInputsProps> = ({
         icon={Mail}
         disabled={isPending}
       />
-      <CustomInput
-        name={inputNames.password}
-        placeholder="Password"
-        type="password"
-        icon={Lock}
-        showPasswordToggle={true}
-        disabled={isPending}
-      />
+      <div className="space-y-2">
+        <CustomInput
+          name={inputNames.password}
+          placeholder="Password"
+          type="password"
+          icon={Lock}
+          showPasswordToggle={true}
+          disabled={isPending}
+        />
+        <p className="px-1 text-sm font-medium text-black/50">
+          {PASSWORD_HINT}
+        </p>
+      </div>
       <CustomInput
         name={inputNames.passwordConfirm}
         placeholder="Confirm Password"
@@ -115,8 +121,9 @@ export const SignUpInputs: FC<SignUpInputsProps> = ({
         disabled={isPending}
       />
 
-      {/* Conditional input for juniors */}
-      {(signInAs === "junior" || invitationId) && (
+      {/* Conditional input for juniors; an invitation already links the
+          junior to the enabler who sent it */}
+      {signInAs === "junior" && !invitationId && (
         <CustomInput
           name={inputNames.contributorEmail}
           placeholder="Contributor Email (optional)"

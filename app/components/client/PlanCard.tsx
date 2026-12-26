@@ -108,10 +108,15 @@ export const PlanCard = ({
           toast.error("This is already your current plan.");
         } else if (kind === "upgrade" && status === 404) {
           toast.error("You don't have an active plan. Subscribe instead.");
-        } else {
+        } else if (status >= 500) {
+          // Stripe or server outage (502/500): retrying can help.
           toast.error(getErrorMessage(error), {
             action: { label: "Try again", onClick: () => startCheckout(kind) },
           });
+        } else {
+          // A business rule, e.g. 422 "The plan duration must be at least 1":
+          // retrying gives the same answer, so show the message only.
+          toast.error(getErrorMessage(error));
         }
       }
     },

@@ -9,10 +9,7 @@ import {
   SuccessResponse,
 } from "@server/types";
 import { ApiError } from "./errors";
-
-// Language sent to the API on every request. The app is English-only today;
-// switch to "ar" (e.g. from a locale cookie) when Arabic UI ships.
-const API_LANGUAGE = "en-US";
+import { API_LANGUAGE } from "./apiLanguage";
 
 // Server-side fetch wrapper
 export const createServerFetch = async (isFormData?: boolean) => {

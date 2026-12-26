@@ -90,6 +90,49 @@ export const parseApiError = (err: unknown): ApiErrorInfo => {
   return { status: 500, errorMessage: defaultMessageForStatus(500) };
 };
 
+/**
+ * Client side: builds an ApiRequestError from a failed response of our own
+ * upload route handlers (app/api/...), which return `{ error: <API body> }`
+ * with the API's status. The API body is usually its JSON error.
+ */
+export const apiErrorFromResponse = async (
+  response: Response
+): Promise<ApiRequestError> => {
+  const status = response.status;
+  let errorMessage = "";
+  let code: string | undefined;
+  let referenceCode: string | null = null;
+
+  try {
+    const body: unknown = await response.json();
+    const raw = isRecord(body) ? body.error : undefined;
+    let apiBody: unknown = raw;
+    if (typeof raw === "string") {
+      try {
+        apiBody = JSON.parse(raw);
+      } catch {
+        apiBody = raw;
+      }
+    }
+    if (isRecord(apiBody)) {
+      if (typeof apiBody.errorMessage === "string")
+        errorMessage = apiBody.errorMessage;
+      if (typeof apiBody.code === "string") code = apiBody.code;
+      if (typeof apiBody.referenceCode === "string")
+        referenceCode = apiBody.referenceCode;
+    }
+  } catch {
+    // body isn't JSON: fall back to the status text below
+  }
+
+  return new ApiRequestError({
+    status,
+    errorMessage: errorMessage.trim() || defaultMessageForStatus(status),
+    code,
+    referenceCode,
+  });
+};
+
 /** Client side: returns data or throws ApiRequestError. */
 export const unwrap = <T>(result: ActionResult<T>): T => {
   if (result.ok) return result.data;

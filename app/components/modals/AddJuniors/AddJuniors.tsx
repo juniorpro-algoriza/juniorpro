@@ -138,7 +138,8 @@ export const AddJuniors = () => {
 
       await inviteJuniorMutation.mutateAsync(validatedData.email);
 
-      toast.success("Invitation sent successfully!");
+      // The API returns true even if the email couldn't be sent.
+      toast.success("Invitation created");
 
       // Close modal by removing query param
       const currentUrl = new URL(window.location.href);
@@ -161,7 +162,9 @@ export const AddJuniors = () => {
           info.code === "EMAIL_ALREADY_EXIST" ||
           info.errorMessage === "EmailAlreadyExist"
             ? "Email already exists"
-            : "Failed to send invitation";
+            : info.status >= 500
+              ? "Failed to create the invitation"
+              : info.errorMessage;
         toast.error(message);
       }
     }

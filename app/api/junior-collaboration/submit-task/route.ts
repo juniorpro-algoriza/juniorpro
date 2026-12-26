@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import { API_LANGUAGE } from "../../../server/lib/apiLanguage";
 
 export async function PUT(request: NextRequest) {
   const cookieStore = await cookies();
@@ -27,6 +28,7 @@ export async function PUT(request: NextRequest) {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
+      "Accept-Language": API_LANGUAGE,
     },
   });
 

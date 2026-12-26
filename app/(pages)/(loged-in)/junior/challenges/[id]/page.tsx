@@ -20,6 +20,7 @@ import {
   LeaderboardTab,
 } from "../_components";
 import { PATH_ICON } from "../../../../../configs/constants";
+import { getErrorMessage } from "@lib";
 import { useJuniorChallengeById } from "../../tanstack/challenges";
 
 const PRIZE_MEDALS = [
@@ -29,49 +30,6 @@ const PRIZE_MEDALS = [
 ];
 
 const PRIZE_LABELS = ["1st Place", "2nd Place", "3rd Place"];
-
-const CHALLENGE_ERROR_MESSAGES: Record<string, string> = {
-  RegistrationDeadlinePassed:
-    "The registration deadline for this challenge has passed.",
-};
-
-const findReadableChallengeError = (value: unknown) => {
-  const text =
-    typeof value === "string" ? value : value ? JSON.stringify(value) : "";
-
-  const matchedCode = Object.keys(CHALLENGE_ERROR_MESSAGES).find((code) =>
-    text.includes(code)
-  );
-
-  return matchedCode ? CHALLENGE_ERROR_MESSAGES[matchedCode] : null;
-};
-
-const getReadableChallengeError = (error: unknown) => {
-  if (!error) return "Unable to load this challenge. Please try again.";
-
-  const knownMessage = findReadableChallengeError(error);
-  if (knownMessage) return knownMessage;
-
-  try {
-    const parsed = JSON.parse((error as Error).message);
-    const parsedKnownMessage = findReadableChallengeError(parsed);
-    if (parsedKnownMessage) return parsedKnownMessage;
-
-    const rawMessage =
-      parsed.errorMessage ||
-      parsed.message ||
-      parsed.code ||
-      parsed.details?.errorMessage ||
-      parsed.details?.message ||
-      parsed.details?.code;
-
-    return rawMessage || "Unable to load this challenge. Please try again.";
-  } catch {
-    return error instanceof Error && error.message
-      ? error.message
-      : "Unable to load this challenge. Please try again.";
-  }
-};
 
 export default function JuniorChallengeDetailsPage({
   params,
@@ -109,7 +67,7 @@ export default function JuniorChallengeDetailsPage({
                 Challenge unavailable
               </h2>
               <p className="text-sm font-medium text-red-600">
-                {getReadableChallengeError(challengeError)}
+                {getErrorMessage(challengeError)}
               </p>
             </div>
           </div>
@@ -201,6 +159,7 @@ export default function JuniorChallengeDetailsPage({
           challengeId={id}
           evaluations={evaluations}
           participantDetail={participantDetail}
+          startDate={details.startDate}
         />
       ),
     });

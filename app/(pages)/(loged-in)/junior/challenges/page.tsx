@@ -16,6 +16,7 @@ import {
 import { PATH_ICON } from "../../../../configs/constants";
 import { useJuniorChallenges, useJuniorDashboardStats } from "../tanstack";
 import { useSearchParams } from "next/navigation";
+import { missionsLeft, missionsLeftLabel } from "../_lib/joinRules";
 
 const formatDate = (dateStr?: string) => {
   if (!dateStr) return "";
@@ -36,7 +37,7 @@ const JuniorChallenges = () => {
   });
 
   const { data: stats } = useJuniorDashboardStats();
-  const completedMissions = stats?.missions ?? 0;
+  const remainingMissions = missionsLeft(stats?.missions);
 
   const allChallenges = useMemo(() => challenges || [], [challenges]);
 
@@ -47,9 +48,8 @@ const JuniorChallenges = () => {
 
   const renderCard = (challenge: (typeof allChallenges)[0], idx: number) => {
     const isJoined = challenge.isJoined;
-    const isMissionsLocked = !isJoined && completedMissions < 5;
-    const isLocked =
-      (challenge.accessCostType !== 1 && !isJoined) || isMissionsLocked;
+    // Challenges need only 5 completed missions, never a seat (PRs 9266/9267).
+    const isLocked = !isJoined && remainingMissions > 0;
     const isJoinAction = !isJoined && !isLocked;
 
     const buttonText = isLocked
@@ -95,7 +95,9 @@ const JuniorChallenges = () => {
         buttonIcon={isLocked ? undefined : <ArrowRight size={20} />}
         isLocked={isLocked}
         lockLabel="Challenge Locked"
-        lockSubLabel={isMissionsLocked ? "5 Missions Required" : undefined}
+        lockSubLabel={
+          isLocked ? missionsLeftLabel(remainingMissions) : undefined
+        }
       />
     );
 

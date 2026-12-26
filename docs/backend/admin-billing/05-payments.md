@@ -7,6 +7,7 @@ A read-only view of payments. Admins can ask Stripe for the current state, but c
 | Action            | Request                               |
 | ----------------- | ------------------------------------- |
 | List              | `GET /api/admin/payment`              |
+| Stats             | `GET /api/admin/payment/stats`        |
 | Details           | `GET /api/admin/payment/{id}`         |
 | Check with Stripe | `POST /api/admin/payment/verify/{id}` |
 
@@ -23,6 +24,32 @@ A read-only view of payments. Admins can ask Stripe for the current state, but c
 | `DateFrom`, `DateTo` | date   | On the creation date             |
 
 Rows have the same shape as the details below.
+
+### Stats
+
+Totals for the summary cards. All time, no filters.
+
+```json
+{
+  "total": 42,
+  "pending": 5,
+  "succeeded": 30,
+  "failed": 7,
+  "revenue": [{ "currency": "SAR", "amount": 3015.0 }]
+}
+```
+
+```ts
+export interface PaymentStats {
+  total: number;
+  pending: number;
+  succeeded: number;
+  failed: number;
+  revenue: { currency: string; amount: number }[]; // empty when nothing was paid
+}
+```
+
+`revenue` adds up the succeeded payments, one row per currency. Never add different currencies together. Refunds made in Stripe are not subtracted.
 
 ### Details
 
