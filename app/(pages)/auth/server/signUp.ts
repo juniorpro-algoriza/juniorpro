@@ -1,23 +1,32 @@
 "use server";
 
 import type { ActionState } from "@server/types";
-import z from "zod";
 import { cookies } from "next/headers";
+import { defaultMessageForStatus } from "../../../lib/apiError";
+import { API_LANGUAGE } from "../../../server/lib/apiLanguage";
+import {
+  INVALID_INVITATION_MESSAGE,
+  formDataToRecord,
+  signUpSchema,
+} from "../_lib/signUpRules";
 
-// Base schema
-const BaseSchema = z.object({
-  firstName: z.string().min(3),
-  lastName: z.string().min(3),
-  email: z.string().email(),
-  password: z.string().min(6),
-  passwordConfirm: z.string().min(6),
-  signInAs: z.enum(["contributor", "junior"]),
-  invitationId: z.string().optional(),
-});
-
-const JuniorSchema = BaseSchema.extend({
-  contributorEmail: z.string().email().or(z.literal("")).optional(),
-});
+/** Reads the API's errorMessage from a failed response ("" when there is none). */
+const readErrorMessage = async (res: Response): Promise<string> => {
+  try {
+    const body: unknown = await res.json();
+    if (
+      typeof body === "object" &&
+      body !== null &&
+      "errorMessage" in body &&
+      typeof body.errorMessage === "string"
+    ) {
+      return body.errorMessage.trim();
+    }
+  } catch {
+    // empty or not JSON
+  }
+  return "";
+};
 
 type payloadType = {
   firstName: string;
@@ -33,26 +42,25 @@ export const signUp = async (
   prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> => {
-  const rawData: Record<string, string> = {};
-  formData.forEach((value, key) => {
-    rawData[key] = value.toString();
-  });
-
-  const invitationId = rawData.invitationId;
-  const isJunior = rawData.signInAs === "junior";
-
-  const parsed = (isJunior ? JuniorSchema : BaseSchema).safeParse(rawData);
-  if (!parsed.success) return { success: false, error: "Invalid inputs" };
+  // The form runs the same checks before sending; this guards direct calls.
+  const parsed = signUpSchema.safeParse(formDataToRecord(formData));
+  if (!parsed.success) {
+    return {
+      success: false,
+      error: parsed.error.issues[0]?.message ?? "Invalid inputs",
+    };
+  }
 
   const { firstName, lastName, email, password, passwordConfirm, signInAs } =
     parsed.data;
+  const isJunior = signInAs === "junior";
+  const invitationId = (isJunior && parsed.data.invitationId) || null;
 
-  let contributorEmail: string | undefined;
-  if (isJunior) {
-    contributorEmail =
-      (parsed.data as z.infer<typeof JuniorSchema>).contributorEmail ||
-      undefined;
-  }
+  // An invitation already links the junior to the enabler who sent it.
+  const contributorEmail =
+    isJunior && !invitationId
+      ? parsed.data.contributorEmail || undefined
+      : undefined;
 
   const url = signInAs === "contributor" ? "Enabler/sign-up" : "junior/sign-up";
 
@@ -63,7 +71,7 @@ export const signUp = async (
       email,
       password,
       confirmPassword: passwordConfirm,
-      invitationId: signInAs === "junior" && invitationId ? invitationId : null,
+      invitationId,
     };
 
     // The API field is enablerEmail (JuniorSignUpRequest); contributorEmail
@@ -73,11 +81,25 @@ export const signUp = async (
     const baseUrl = process.env.API_ROOT_URL || "https://dev-api.sawiha.com";
     const res = await fetch(`${baseUrl}/api/${url}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "Accept-Language": API_LANGUAGE,
+      },
       body: JSON.stringify(payload),
     });
 
-    if (!res.ok) return { success: false, error: "Failed to sign up" };
+    if (!res.ok) {
+      const message = await readErrorMessage(res);
+      // An unknown or already used invitation returns 400 with no message.
+      if (invitationId && res.status === 400 && !message) {
+        return { success: false, error: INVALID_INVITATION_MESSAGE };
+      }
+      return {
+        success: false,
+        error: message || defaultMessageForStatus(res.status),
+      };
+    }
 
     const cookieStore = await cookies();
     cookieStore.set("signup_email", email, {

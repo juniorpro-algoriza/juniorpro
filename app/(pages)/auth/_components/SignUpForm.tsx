@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, startTransition } from "react";
+import type { FormEvent } from "react";
 import { toast } from "sonner";
 import { useActionState } from "react";
 import { useRouter } from "next/navigation";
 import { signUp } from "../server/signUp";
+import { findSignUpError, formDataToRecord } from "../_lib/signUpRules";
 import { SignUpInputs } from "./SignUpInputs";
 import { SignUpRadio } from "./SignUpRadio";
 
@@ -16,7 +18,7 @@ export const SignUpForm = ({
   invitationId?: string;
 }) => {
   const [signInAs, setSignInAs] = useState<"junior" | "contributor">(
-    invited ? "junior" : "contributor"
+    invited || invitationId ? "junior" : "contributor"
   );
 
   const [state, formAction, isPending] = useActionState(signUp, {
@@ -34,8 +36,23 @@ export const SignUpForm = ({
     }
   }, [state, router]);
 
+  // Check the values before sending, so a weak password never reaches the
+  // API (with an invitation, a refused request can use it up). Calling the
+  // action here instead of through <form action> also keeps the typed values
+  // and the invitation after the API refuses the sign-up.
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const error = findSignUpError(formDataToRecord(formData));
+    if (error) {
+      toast.error(error);
+      return;
+    }
+    startTransition(() => formAction(formData));
+  };
+
   return (
-    <form action={formAction} className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {/* Radio */}
       <SignUpRadio
         value={signInAs}
