@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { parseApiError, unwrap } from "@lib";
 import { QUERY_KEYS } from "../../../../../configs/queryKeys";
 import {
   getJuniorChallenges,
@@ -75,19 +76,19 @@ export const useJoinChallenge = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (id: number) => {
-      const result = await joinChallenge(id);
-
-      if (!result.success) {
-        throw new Error(result.errorMessage);
-      }
-
-      return result.data;
-    },
+    mutationFn: (id: number) => joinChallenge(id).then(unwrap),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.junior.challenges.list,
       });
+    },
+    onError: (error) => {
+      // 422: the mission count on the page was old; reload it so the lock shows.
+      if (parseApiError(error).status === 422) {
+        queryClient.invalidateQueries({
+          queryKey: QUERY_KEYS.junior.dashboard.stats,
+        });
+      }
     },
   });
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { parseApiError, unwrap } from "@lib";
 import { QUERY_KEYS } from "../../../../../configs/queryKeys";
 import {
   getJuniorCollaborations,
@@ -75,14 +76,15 @@ export const useJoinCollaborationRole = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (
-      input: Parameters<typeof postJoinCollaborationRole>[0]
-    ) => {
-      const res = await postJoinCollaborationRole(input);
-      if (!res.success) {
-        throw new Error(res.error);
+    mutationFn: (input: Parameters<typeof postJoinCollaborationRole>[0]) =>
+      postJoinCollaborationRole(input).then(unwrap),
+    onError: (error) => {
+      // 422: the mission count on the page may be old; reload it.
+      if (parseApiError(error).status === 422) {
+        queryClient.invalidateQueries({
+          queryKey: QUERY_KEYS.junior.dashboard.stats,
+        });
       }
-      return res.data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({

@@ -26,28 +26,13 @@ import {
   useJoinCollaborationRole,
 } from "../../../(pages)/(loged-in)/junior/tanstack/collaborations";
 import { toast } from "sonner";
-import { parseApiError } from "@lib";
+import { getErrorMessage } from "@lib";
 import { JUNIOR_STATUS } from "../../../configs/constants";
-
-const getReadableCollaborationError = (error: unknown) => {
-  // The join action returns customFetch's serialised error (JSON) as the
-  // message; read the API's errorMessage from it instead of showing raw JSON.
-  const info = parseApiError(error);
-  const raw = error instanceof Error ? error.message : String(error);
-  const message = info.status !== 500 ? info.errorMessage : raw;
-
-  if (
-    /JuniorHasNoPackage|NoPackage|not assigned to (an active |a )?package/i.test(
-      raw
-    )
-  ) {
-    return "You are not assigned to a package. Please contact your contributor or enabler to sponsor your account.";
-  }
-
-  return message && !message.includes("[object") && !message.startsWith("{")
-    ? message
-    : "Failed to join collaboration";
-};
+import { useJuniorDashboardStats } from "../../../(pages)/(loged-in)/junior/tanstack";
+import {
+  missionsLeft,
+  missionsLeftLabel,
+} from "../../../(pages)/(loged-in)/junior/_lib/joinRules";
 
 export const JoinCollaboration = () => {
   const router = useRouter();
@@ -63,6 +48,8 @@ export const JoinCollaboration = () => {
     id || 0
   );
   const joinRole = useJoinCollaborationRole();
+  const { data: stats } = useJuniorDashboardStats();
+  const remainingMissions = missionsLeft(stats?.missions);
 
   const collab = collabData?.collaborationDetails;
   const requirements = collabData?.requirements || [];
@@ -90,7 +77,10 @@ export const JoinCollaboration = () => {
       toast.success("Your request has been submitted and is pending approval!");
       router.back();
     } catch (error) {
-      toast.error(getReadableCollaborationError(error));
+      // The API message is readable now: 404 "This junior is not assigned to
+      // an active package" (no seat), 422 "Complete at least 5 missions to
+      // unlock this", "All seats for this role are taken", ...
+      toast.error(getErrorMessage(error));
     }
   };
 
@@ -314,6 +304,12 @@ export const JoinCollaboration = () => {
 
       {/* Footer Actions */}
       <div className="p-6 sm:p-8 border-t border-gray-50 flex flex-col sm:flex-row items-center justify-end gap-3 sm:gap-4 shrink-0">
+        {remainingMissions > 0 && (
+          <p className="flex items-center gap-2 text-sm font-medium text-gray-500 sm:mr-auto">
+            <AlertCircle className="size-4 shrink-0 text-gray-400" />
+            {missionsLeftLabel(remainingMissions)}
+          </p>
+        )}
         <Button
           intent="main"
           size="mainDefault"
@@ -326,7 +322,7 @@ export const JoinCollaboration = () => {
           intent="main2"
           size="mainDefault"
           className="w-full sm:w-auto px-8 sm:px-10 rounded-2xl shadow-lg shadow-blue-main/20 font-bold"
-          disabled={!selectedRole}
+          disabled={!selectedRole || remainingMissions > 0}
           onClick={handleJoin}
           isLoading={joinRole.isPending}
         >

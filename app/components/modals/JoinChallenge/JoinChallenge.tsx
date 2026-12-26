@@ -10,56 +10,19 @@ import {
   useJoinChallenge,
 } from "../../../(pages)/(loged-in)/junior/tanstack/challenges";
 import { toast } from "sonner";
+import { getErrorMessage } from "@lib";
 import { PATH_ICON } from "../../../configs/constants";
+import { useJuniorDashboardStats } from "../../../(pages)/(loged-in)/junior/tanstack";
+import {
+  missionsLeft,
+  missionsLeftLabel,
+} from "../../../(pages)/(loged-in)/junior/_lib/joinRules";
 
 const MEDALS = [
   "/images/1st-medal.png",
   "/images/2nd-medal.png",
   "/images/3rd-medal.png",
 ];
-
-const CHALLENGE_ERROR_MESSAGES: Record<string, string> = {
-  RegistrationDeadlinePassed:
-    "The registration deadline for this challenge has passed.",
-};
-
-const findReadableChallengeError = (value: unknown) => {
-  const text =
-    typeof value === "string" ? value : value ? JSON.stringify(value) : "";
-
-  const matchedCode = Object.keys(CHALLENGE_ERROR_MESSAGES).find((code) =>
-    text.includes(code)
-  );
-
-  return matchedCode ? CHALLENGE_ERROR_MESSAGES[matchedCode] : null;
-};
-
-const getReadableChallengeError = (error: unknown) => {
-  if (!error) return "Unable to join this challenge. Please try again.";
-
-  const knownMessage = findReadableChallengeError(error);
-  if (knownMessage) return knownMessage;
-
-  try {
-    const parsed = JSON.parse((error as Error).message);
-    const parsedKnownMessage = findReadableChallengeError(parsed);
-    if (parsedKnownMessage) return parsedKnownMessage;
-
-    const rawMessage =
-      parsed.errorMessage ||
-      parsed.message ||
-      parsed.code ||
-      parsed.details?.errorMessage ||
-      parsed.details?.message ||
-      parsed.details?.code;
-
-    return rawMessage || "Unable to join this challenge. Please try again.";
-  } catch {
-    return error instanceof Error && error.message
-      ? error.message
-      : "Unable to join this challenge. Please try again.";
-  }
-};
 
 export const JoinChallenge = () => {
   const router = useRouter();
@@ -73,6 +36,8 @@ export const JoinChallenge = () => {
     error: challengeError,
   } = useJuniorChallengeById(id || 0);
   const joinMutation = useJoinChallenge();
+  const { data: stats } = useJuniorDashboardStats();
+  const remainingMissions = missionsLeft(stats?.missions);
 
   const details = challengeData?.challengeDetails;
   const requirements = challengeData?.requirements || [];
@@ -91,7 +56,9 @@ export const JoinChallenge = () => {
       toast.success("You have successfully joined the challenge!");
       router.back();
     } catch (error) {
-      toast.error(getReadableChallengeError(error));
+      // The API message is readable now (e.g. "Complete at least 5 missions
+      // to unlock this", "The registration deadline has passed").
+      toast.error(getErrorMessage(error));
     }
   };
 
@@ -124,7 +91,7 @@ export const JoinChallenge = () => {
                 Challenge unavailable
               </h2>
               <p className="text-sm font-medium text-red-600">
-                {getReadableChallengeError(challengeError)}
+                {getErrorMessage(challengeError)}
               </p>
             </div>
           </div>
@@ -301,6 +268,12 @@ export const JoinChallenge = () => {
 
       {/* Footer Actions */}
       <div className="p-6 sm:p-8 border-t border-gray-50 flex flex-col sm:flex-row items-center justify-end gap-3 sm:gap-4 shrink-0">
+        {remainingMissions > 0 && (
+          <p className="flex items-center gap-2 text-sm font-medium text-gray-500 sm:mr-auto">
+            <AlertCircle className="size-4 shrink-0 text-gray-400" />
+            {missionsLeftLabel(remainingMissions)}
+          </p>
+        )}
         <Button
           intent="main"
           size="mainDefault"
@@ -315,6 +288,7 @@ export const JoinChallenge = () => {
           className="w-full sm:w-auto px-8 sm:px-10 rounded-2xl shadow-lg shadow-blue-main/20 font-bold"
           onClick={handleJoin}
           isLoading={joinMutation.isPending}
+          disabled={remainingMissions > 0}
         >
           Join Challenge
         </Button>
