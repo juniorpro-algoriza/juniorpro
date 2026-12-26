@@ -21,6 +21,7 @@ import {
 import { useJuniorCollaborations, useJuniorDashboardStats } from "../tanstack";
 import { OnboardingTourTrigger } from "../dashboard/_components";
 import { useSearchParams } from "next/navigation";
+import { missionsLeft, missionsLeftLabel } from "../_lib/joinRules";
 
 type ButtonIntent = "main" | "main2" | undefined;
 
@@ -39,7 +40,7 @@ const JuniorCollaborations = () => {
   });
 
   const { data: stats } = useJuniorDashboardStats();
-  const completedMissions = stats?.missions ?? 0;
+  const remainingMissions = missionsLeft(stats?.missions);
 
   const allCollabs = useMemo(() => collaborations || [], [collaborations]);
 
@@ -65,11 +66,9 @@ const JuniorCollaborations = () => {
       !isPending &&
       collab.status !== COLLABORATION_STATUS.COMPLETED;
 
-    const lacksRequiredMissions =
-      !collab.isJoined &&
-      collab.requiredMissions !== undefined &&
-      collab.requiredMissions !== null &&
-      completedMissions < collab.requiredMissions;
+    // The API always needs 5 completed missions; it ignores the
+    // collaboration's requiredMissions field (PRs 9266/9267).
+    const lacksRequiredMissions = !collab.isJoined && remainingMissions > 0;
 
     const isLocked = isPending || lacksRequiredMissions;
 
@@ -128,7 +127,7 @@ const JuniorCollaborations = () => {
         lockLabel={isPending ? "Pending Approval" : "Collaboration Locked"}
         lockSubLabel={
           lacksRequiredMissions
-            ? `${collab.requiredMissions} Missions Required`
+            ? missionsLeftLabel(remainingMissions)
             : undefined
         }
       />
