@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { parseApiError, unwrap } from "@lib";
+import { apiErrorFromResponse, parseApiError, unwrap } from "@lib";
 import { QUERY_KEYS } from "../../../../../configs/queryKeys";
 import {
   getJuniorCollaborations,
@@ -132,7 +132,7 @@ export const useSubmitJuniorTask = () => {
         );
 
         if (!response.ok) {
-          throw new Error(`Failed to submit task: ${response.statusText}`);
+          throw await apiErrorFromResponse(response);
         }
 
         return response.json();

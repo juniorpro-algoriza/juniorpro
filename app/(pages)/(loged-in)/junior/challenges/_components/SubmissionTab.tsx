@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button, FileUpload, InfoSection, Input, MainCard } from "@components";
 import {
   Send,
@@ -17,6 +17,8 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { components } from "../../../../../../api-schema";
 import { CHALLENGE_PARTICIPANT_STATUS } from "../../../../../configs/constants";
+import { getErrorMessage } from "@lib";
+import { fromRiyadhTime } from "../../_lib/joinRules";
 
 type ChallengeEvaluationModel =
   components["schemas"]["Sawiha.Services.DTO.AdminChallengeModels.Add.ChallengeEvaluationModel"];
@@ -28,12 +30,15 @@ interface SubmissionTabProps {
   challengeId: number;
   evaluations: ChallengeEvaluationModel[];
   participantDetail?: ParticipantDetailModel;
+  /** Challenge start (Riyadh time, no zone). The API refuses submissions before it. */
+  startDate?: string;
 }
 
 export function SubmissionTab({
   challengeId,
   evaluations,
   participantDetail,
+  startDate,
 }: SubmissionTabProps) {
   const isUnderReview =
     participantDetail?.status === CHALLENGE_PARTICIPANT_STATUS.UNDER_REVIEW;
@@ -48,7 +53,26 @@ export function SubmissionTab({
 
   const submitMutation = useSubmitChallenge();
 
+  // Juniors can join before the start, but the API answers 422 "This
+  // challenge has not started yet" to a submission. Compare instants so the
+  // result is the same in any browser time zone.
+  const opensAtMs = startDate ? fromRiyadhTime(startDate).getTime() : NaN;
+  const [hasStarted, setHasStarted] = useState(
+    () => !Number.isFinite(opensAtMs) || Date.now() >= opensAtMs
+  );
+
+  useEffect(() => {
+    if (hasStarted || !Number.isFinite(opensAtMs)) return;
+    const wait = opensAtMs - Date.now();
+    // setTimeout can't wait longer than ~24.8 days; skip the timer then.
+    if (wait > 2_147_000_000) return;
+    const timer = setTimeout(() => setHasStarted(true), Math.max(0, wait));
+    return () => clearTimeout(timer);
+  }, [hasStarted, opensAtMs]);
+
   const handleSubmit = async () => {
+    if (!hasStarted) return;
+
     if (!file && !projectLink.trim()) {
       toast.error("Please provide a project link or upload an attachment.");
       return;
@@ -71,8 +95,8 @@ export function SubmissionTab({
       });
       toast.success("Your submission has been sent successfully!");
       setSubmitted(true);
-    } catch {
-      toast.error("Failed to submit challenge. Please try again.");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     }
   };
 
@@ -222,32 +246,61 @@ export function SubmissionTab({
           </p>
         </div>
 
-        <Input
-          label="PROJECT LINK"
-          type="url"
-          placeholder="https://github.com/your-project"
-          value={projectLink}
-          onChange={(e) => setProjectLink(e.target.value)}
-        />
+        {!hasStarted && (
+          <div className="flex items-start gap-3 rounded-2xl border border-yellow-200 bg-yellow-50 p-4">
+            <Clock className="mt-0.5 size-5 shrink-0 text-yellow-600" />
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-yellow-800">
+                This challenge hasn&apos;t started yet
+              </p>
+              <p className="text-sm text-yellow-700">
+                Submissions open on{" "}
+                <span className="font-semibold">
+                  {new Date(opensAtMs).toLocaleString("en-US", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })}
+                </span>
+                .
+              </p>
+            </div>
+          </div>
+        )}
 
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-midnight">
-            ADDITIONAL NOTES
-          </label>
-          <textarea
-            placeholder="Add any notes about your submission..."
-            value={additionalNotes}
-            onChange={(e) => setAdditionalNotes(e.target.value)}
-            className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm resize-none h-32 focus:outline-none focus:ring-2 focus:ring-violet-normal transition-all"
+        <fieldset
+          disabled={!hasStarted}
+          className="space-y-6 disabled:opacity-60"
+        >
+          <Input
+            label="PROJECT LINK"
+            type="url"
+            placeholder="https://github.com/your-project"
+            value={projectLink}
+            onChange={(e) => setProjectLink(e.target.value)}
           />
-        </div>
 
-        <FileUpload
-          label="ATTACHMENT"
-          onFileSelect={setFile}
-          accept=".zip,.rar,.pdf,.doc,.docx,.txt"
-          maxSizeMB={25}
-        />
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-midnight">
+              ADDITIONAL NOTES
+            </label>
+            <textarea
+              placeholder="Add any notes about your submission..."
+              value={additionalNotes}
+              onChange={(e) => setAdditionalNotes(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm resize-none h-32 focus:outline-none focus:ring-2 focus:ring-violet-normal transition-all"
+            />
+          </div>
+
+          <FileUpload
+            label="ATTACHMENT"
+            onFileSelect={setFile}
+            accept=".zip,.rar,.pdf,.doc,.docx,.txt"
+            maxSizeMB={25}
+          />
+        </fieldset>
 
         <div className="flex justify-end pt-2">
           <Button
@@ -257,6 +310,7 @@ export function SubmissionTab({
             className="px-8 rounded-2xl shadow-lg shadow-blue-main/20 font-bold"
             onClick={handleSubmit}
             isLoading={submitMutation.isPending}
+            disabled={!hasStarted}
           >
             Submit Challenge
           </Button>

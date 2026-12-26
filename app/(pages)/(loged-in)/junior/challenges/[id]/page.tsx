@@ -159,6 +159,7 @@ export default function JuniorChallengeDetailsPage({
           challengeId={id}
           evaluations={evaluations}
           participantDetail={participantDetail}
+          startDate={details.startDate}
         />
       ),
     });

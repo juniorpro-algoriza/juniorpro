@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { parseApiError, unwrap } from "@lib";
+import { apiErrorFromResponse, parseApiError, unwrap } from "@lib";
 import { QUERY_KEYS } from "../../../../../configs/queryKeys";
 import {
   getJuniorChallenges,
@@ -118,7 +118,8 @@ export const useSubmitChallenge = () => {
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to submit challenge: ${response.statusText}`);
+        // e.g. 422 "This challenge has not started yet"
+        throw await apiErrorFromResponse(response);
       }
 
       return response.json();
