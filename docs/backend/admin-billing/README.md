@@ -4,14 +4,15 @@ How to build the admin screens for enablers, subscriptions, junior seats and pay
 
 **Read `01-api-basics.md` first.** Every other file relies on it.
 
-| File                                             | Read it when you build                                  |
-| ------------------------------------------------ | ------------------------------------------------------- |
-| [01-api-basics.md](01-api-basics.md)             | Anything: login, language, errors, paging, dates, enums |
-| [02-enablers.md](02-enablers.md)                 | Enabler list and enabler page                           |
-| [03-subscriptions.md](03-subscriptions.md)       | Subscription list and details, extend, expire, cancel   |
-| [04-junior-seats.md](04-junior-seats.md)         | Giving juniors a seat and freeing seats                 |
-| [05-payments.md](05-payments.md)                 | Payment list and details                                |
-| [06-enabler-checkout.md](06-enabler-checkout.md) | Buying or upgrading a plan, and the return from Stripe  |
+| File                                             | Read it when you build                                                                       |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| [01-api-basics.md](01-api-basics.md)             | Anything: login, language, errors, paging, dates, enums                                      |
+| [02-enablers.md](02-enablers.md)                 | Enabler list and enabler page                                                                |
+| [03-subscriptions.md](03-subscriptions.md)       | Subscription list and details, extend, expire, cancel                                        |
+| [04-junior-seats.md](04-junior-seats.md)         | Giving juniors a seat and freeing seats                                                      |
+| [05-payments.md](05-payments.md)                 | Payment list and details                                                                     |
+| [06-enabler-checkout.md](06-enabler-checkout.md) | Buying or upgrading a plan, and the return from Stripe                                       |
+| [07-latest-changes.md](07-latest-changes.md)     | Changes from 24 December 2026: join rules, points, Stripe return, plan duration, invitations |
 
 "Enabler" is the API name for the user the website calls "contributor". "Seat" means a junior's place in a subscription.
 

@@ -8,7 +8,7 @@ An enabler picks a plan, pays on Stripe's page and comes back to our site. Read 
 
 1. The enabler picks a plan. Call `subscripe`, or `upgrade-plan` if they already have one.
 2. The API returns a Stripe address. Send the browser there.
-3. Stripe returns the browser to `/contributor/subscription?modal=PaymentModal&sessionId=...`.
+3. After paying, Stripe returns the browser to `/contributor/subscription?modal=PaymentModal&sessionId=...`. Pressing Back on Stripe returns to `/contributor/subscription`, with no `modal` or `sessionId`.
 4. Send `sessionId` to `POST /api/payments/confirm`.
 5. Load the current subscription and show the result.
 
@@ -192,6 +192,7 @@ It is safe to call more than once. In rare cases `true` comes back but this plan
 | Buy          | 409    | Already has an active plan                   | Offer Upgrade                                                            |
 | Upgrade      | 400    | This is already the current plan             | Reload the plans                                                         |
 | Upgrade      | 404    | No active plan, or the package doesn't exist | Offer Buy                                                                |
+| Buy, Upgrade | 422    | The plan has no valid duration               | Show the API message                                                     |
 | Buy, Upgrade | 500    | Stripe or the server failed                  | Show an error and "Try again"                                            |
 | Confirm      | 400    | `sessionId` is empty                         | Treat it as not paid                                                     |
 | Confirm      | 404    | The payment isn't this enabler's             | Show an error                                                            |
@@ -207,7 +208,7 @@ It is safe to call more than once. In rare cases `true` comes back but this plan
 
 ### Payment result
 
-The enabler lands on the same page after paying **and** after pressing Back on Stripe. If `sessionId` is missing or is exactly `{CHECKOUT_SESSION_ID}`, nothing was paid: show the "Not paid" state without calling the API.
+After paying, the enabler lands here with a `sessionId`. After pressing Back on Stripe they land on the plans page without one. If `sessionId` is missing or is exactly `{CHECKOUT_SESSION_ID}`, nothing was paid: show the "Not paid" state without calling the API.
 
 ```ts
 async function checkPayment(sessionId: string | null) {
@@ -235,7 +236,7 @@ After showing the result, remove `modal` and `sessionId` from the address so a r
 ## Done when
 
 - [ ] Changing the address by hand never shows "Your plan is active"
-- [ ] Pressing Back on Stripe shows "Not paid", not an error
+- [ ] Pressing Back on Stripe shows the plans page, not an error
 - [ ] Refreshing the result page doesn't cause an error or a second payment
 - [ ] When Stripe is down, the page tells the enabler not to pay again
 - [ ] An enabler with no plan sees the plans, not an error

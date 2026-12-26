@@ -7,6 +7,7 @@ Admins see every subscription, its payment and its history, and can extend, expi
 | Action                        | Request                                                      | Body                   |
 | ----------------------------- | ------------------------------------------------------------ | ---------------------- |
 | List                          | `GET /api/admin/package-subscription`                        |                        |
+| Stats                         | `GET /api/admin/package-subscription/stats`                  |                        |
 | Details                       | `GET /api/admin/package-subscription/{id}`                   |                        |
 | Extend                        | `PUT /api/admin/package-subscription/extend/{id}`            | `newEndDate`, `reason` |
 | Expire now                    | `PUT /api/admin/package-subscription/expire/{id}`            | `reason`               |
@@ -83,6 +84,36 @@ export interface SubscriptionRow {
 ```
 
 `price`, `duration`, `juniorCapacity` and the features are what the enabler bought. They don't change when the package is edited later.
+
+### Stats
+
+Totals for the summary cards. All time, no filters.
+
+```json
+{
+  "total": 40,
+  "pending": 4,
+  "active": 20,
+  "failed": 6,
+  "expired": 8,
+  "cancelled": 2,
+  "expiringSoon": 3
+}
+```
+
+```ts
+export interface SubscriptionStats {
+  total: number;
+  pending: number;
+  active: number;
+  failed: number;
+  expired: number;
+  cancelled: number;
+  expiringSoon: number; // also counted in active
+}
+```
+
+Each status count matches the list filtered by that `Status`. `expiringSoon` counts active subscriptions that end within the next 7 days. An active subscription whose end date has already passed is in `active` but not in `expiringSoon`.
 
 ### Details
 
