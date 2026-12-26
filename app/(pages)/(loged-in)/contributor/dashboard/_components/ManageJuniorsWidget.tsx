@@ -5,6 +5,7 @@ import { MainCard, Skeleton, Button, Input } from "@components";
 import { Users, Mail, Check, UserPlus } from "lucide-react";
 import { useJuniorsData, useInviteJunior } from "../../tanstack";
 import { toast } from "sonner";
+import { getErrorMessage, parseApiError } from "@lib";
 import { components } from "../../../../../../api-schema";
 
 type JuniorModel =
@@ -19,22 +20,16 @@ export const ManageJuniorsWidget = () => {
     if (!email) return;
     try {
       await inviteJunior.mutateAsync(email);
-      toast.success("Junior invited successfully!");
+      // The API returns true even if the email couldn't be sent.
+      toast.success("Invitation created");
       setEmail("");
     } catch (error: unknown) {
-      let errorMessage = "Failed to invite junior";
-      try {
-        const parsedError = JSON.parse((error as Error).message);
-        if (parsedError.code === "EMAIL_ALREADY_EXIST") {
-          errorMessage = "This email is already registered.";
-        } else if (parsedError.statusText) {
-          errorMessage = parsedError.statusText;
-        }
-      } catch {
-        if (error instanceof Error && error.message)
-          errorMessage = error.message;
-      }
-      toast.error(errorMessage);
+      const info = parseApiError(error);
+      toast.error(
+        info.code === "EMAIL_ALREADY_EXIST"
+          ? "This email is already registered."
+          : getErrorMessage(error)
+      );
     }
   };
 
