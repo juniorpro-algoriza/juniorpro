@@ -104,7 +104,8 @@ export const DateRangeFilter = ({
   };
 
   return (
-    <div className="space-y-2">
+    // mb-2 and h-[50px] match Select and Input, so the filter row lines up.
+    <div className="relative mb-2 flex flex-col gap-2">
       <p className="text-sm font-medium text-midnight">{label}</p>
       <div className="flex items-center gap-2">
         <input
@@ -113,7 +114,7 @@ export const DateRangeFilter = ({
           value={localFrom}
           max={localTo || undefined}
           onChange={(e) => update(e.target.value, localTo)}
-          className="rounded-2xl border border-gray-200 px-3 py-3 text-sm"
+          className="h-[50px] rounded-2xl border border-gray-200 px-3 text-sm"
         />
         <span className="text-gray-400 text-sm">to</span>
         <input
@@ -122,11 +123,11 @@ export const DateRangeFilter = ({
           value={localTo}
           min={localFrom || undefined}
           onChange={(e) => update(localFrom, e.target.value)}
-          className="rounded-2xl border border-gray-200 px-3 py-3 text-sm"
+          className="h-[50px] rounded-2xl border border-gray-200 px-3 text-sm"
         />
       </div>
       {invalid && (
-        <p className="text-xs font-medium text-red-600">
+        <p className="absolute top-full mt-1 text-xs font-medium text-red-600">
           “From” must be on or before “To”.
         </p>
       )}
